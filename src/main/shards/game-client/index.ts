@@ -1,10 +1,4 @@
-import {
-  NATIVE_SUPPORT,
-  getPidsByName,
-  isProcessForeground,
-  isProcessRunning,
-  terminateProcess
-} from '@main/native'
+import { NATIVE_SUPPORT, getPidsByName, isProcessForeground, terminateProcess } from '@main/native'
 import { IAkariShardInitDispose, Shard } from '@shared/akari-shard'
 import { GameClientHttpApiAxiosHelper } from '@shared/http-api-axios-helper/game-client'
 import type { PlayerList } from '@shared/types/game-client'
@@ -173,26 +167,18 @@ export class GameClientMain implements IAkariShardInitDispose {
     return pids.some((pid) => isProcessForeground(pid))
   }
 
+  /** 优先使用上次查到的进程，避免频繁枚举。 */
   async isGameClientForegroundCached() {
     if (!NATIVE_SUPPORT.isProcessForeground.available) {
       return false
     }
 
-    if (this._gameClientCachedRunningPids.length === 0) {
-      this._gameClientCachedRunningPids = await getPidsByName(
-        GameClientMain.GAME_CLIENT_PROCESS_NAME
-      )
-    } else {
-      this._gameClientCachedRunningPids = this._gameClientCachedRunningPids.filter((pid) =>
-        isProcessRunning(pid)
-      )
-
-      if (this._gameClientCachedRunningPids.length === 0) {
-        this._gameClientCachedRunningPids = await getPidsByName(
-          GameClientMain.GAME_CLIENT_PROCESS_NAME
-        )
-      }
+    if (this._gameClientCachedRunningPids.some((pid) => isProcessForeground(pid))) {
+      return true
     }
+
+    // 已退出的进程只要仍有句柄未释放就能打开，无法据此判断缓存是否过期，因此重新查找。
+    this._gameClientCachedRunningPids = await getPidsByName(GameClientMain.GAME_CLIENT_PROCESS_NAME)
 
     return this._gameClientCachedRunningPids.some((pid) => isProcessForeground(pid))
   }

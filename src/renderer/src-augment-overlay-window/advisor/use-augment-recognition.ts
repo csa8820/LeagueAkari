@@ -29,14 +29,17 @@ const VISIBLE_INTERVAL = 400
 const CONFIRM_INTERVAL = 200
 const SEARCH_INTERVAL = 600
 const MAX_SEARCH_INTERVAL = 1500
+/** 长时间没有出现选取界面时放慢，减少对游戏的影响。 */
+const SLOW_SEARCH_INTERVAL = 2500
 const RETRY_INTERVAL = 3000
 /** 没有待选的轮次时不捕获画面，只检查轮次变化。 */
 const IDLE_INTERVAL = 1000
 
-/** 超过该时间仍没有出现选取界面，视为已经选过，等待下一轮。 */
-const SEARCH_LIMIT = 180_000
+/** 选取界面可能很久以后才打开，超过该时间只放慢，不停止。 */
+const SLOW_SEARCH_AFTER = 180_000
 /** 选定后继续观察一段时间，界面再次出现说明只是被隐藏。 */
-const SETTLE_DURATION = 10_000
+const SETTLE_DURATION = 60_000
+const FAST_SETTLE_DURATION = 10_000
 
 const MAX_BLACK_FRAMES = 3
 const MAX_MISSES = 2
@@ -231,8 +234,7 @@ export function useAugmentRecognition(options: {
       blackFrames = 0
     }
 
-    const expected = round !== null && now - searchedSince < SEARCH_LIMIT
-    if (!expected && !hand && now >= settleUntil) {
+    if (round === null && !hand && now >= settleUntil) {
       closeCapture()
       status.value = 'waiting'
       return IDLE_INTERVAL
@@ -288,6 +290,11 @@ export function useAugmentRecognition(options: {
     }
 
     status.value = 'watching'
+
+    const slowAfter = round === null ? FAST_SETTLE_DURATION : SLOW_SEARCH_AFTER
+    if (now - searchedSince >= slowAfter) {
+      return SLOW_SEARCH_INTERVAL
+    }
 
     // 战斗画面可能反复触发文字识别，逐渐拉长间隔。
     searchInterval = Math.min(searchInterval * 1.25, MAX_SEARCH_INTERVAL)

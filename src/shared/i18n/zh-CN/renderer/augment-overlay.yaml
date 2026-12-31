@@ -4,6 +4,7 @@ augmentOverlay:
   noData: 没数据
   unrecognized: 没认出这张
   start: 启动选卡推荐
+  started: 选卡推荐已启动
   stop: 关闭选卡推荐
   description: 对局中出现海克斯选择时，在卡片上方显示推荐，选完自动收起。画面只在本机识别。
   shortcut: '快捷键：{{shortcut}}'

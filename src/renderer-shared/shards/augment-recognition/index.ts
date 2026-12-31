@@ -52,7 +52,8 @@ export class AugmentRecognitionRenderer implements IAkariShardInitDispose {
     return this._ipc.call(MAIN_SHARD_NAMESPACE, 'getCursorPosition')
   }
 
-  presentOverlay(layout: AugmentOverlayLayout): Promise<void> {
+  /** 游戏不在前台时不显示，返回 false。 */
+  presentOverlay(layout: AugmentOverlayLayout): Promise<boolean> {
     return this._ipc.call(MAIN_SHARD_NAMESPACE, 'presentOverlay', layout)
   }
 

@@ -4,6 +4,7 @@ augmentOverlay:
   noData: No data
   unrecognized: Not recognized
   start: Start augment advice
+  started: Augment advice is on
   stop: Stop augment advice
   description: Shows advice above the cards when augments are offered and hides it after you pick. The screen is read on this device only.
   shortcut: 'Shortcut: {{shortcut}}'

@@ -14,6 +14,13 @@
       </div>
     </div>
   </div>
+  <div v-else-if="notice" class="flex h-full items-end justify-center">
+    <div
+      class="bg-la-bg text-la-fg border-la-line/20 box-border truncate rounded-md border border-solid px-3 py-2 text-sm font-bold opacity-95"
+    >
+      {{ t(notice === 'windowed' ? 'status.windowed' : 'started') }}
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -26,6 +33,7 @@ import { computed, watch } from 'vue'
 import AugmentAdviceBadge from './AugmentAdviceBadge.vue'
 import { useAugmentRecognition } from './advisor/use-augment-recognition'
 import { useMayhemAdvisor } from './advisor/use-mayhem-advisor'
+import { useStartNotice } from './advisor/use-start-notice'
 
 const { t } = useTranslation('renderer', { keyPrefix: 'augmentOverlay' })
 const resources = useAkariResourceProvider()
@@ -41,6 +49,8 @@ const { hand, status } = useAugmentRecognition({
   onRecognized: applyRecognized,
   onPicked: applyPicked
 })
+
+const notice = useStartNotice(status, () => hand.value !== null)
 
 const getVerdict = (augmentId: number): 'best' | 'reroll' | 'other' => {
   const { ranking, reroll } = advice.value

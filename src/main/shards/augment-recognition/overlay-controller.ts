@@ -30,7 +30,7 @@ export class AugmentOverlayController {
     )
   }
 
-  /** 切换到其他程序时不显示。 */
+  /** 切换到其他程序时不显示。返回是否已显示。 */
   async present(layout: AugmentOverlayLayout) {
     const { gameClient, windowManager } = this._context
     const isForeground =
@@ -42,6 +42,8 @@ export class AugmentOverlayController {
     } else {
       this.hide()
     }
+
+    return isForeground
   }
 
   hide() {
