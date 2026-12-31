@@ -1,3 +1,4 @@
+import { createOpggStrength, toAugmentTier } from '@shared/data-adapter/analysis/mayhem'
 import { getOpggAramBalanceAdjustments } from '@shared/data-adapter/opgg-aram-balance'
 import type { OpggChampionDataPreferences } from '@shared/types/champion-data'
 import type { OpggChampionBalance } from '@shared/types/champion-data/opgg'
@@ -255,45 +256,28 @@ function kiwiGroups(
   resources: OpggProjectionResources
 ): OpggMayhemDetails['kiwiAugmentGroups'] {
   const rarities = { 1: 'kSilver', 4: 'kGold', 8: 'kPrismatic' } as const
-  const items: OpggChampionDataKiwiAugment[] = champion.response.data.map((item) => {
-    const rarity = champion.augmentRarities?.get(item.id)
+  // 没人选过的海克斯只有占位的强度分。
+  const picked = champion.response.data.filter(({ popular }) => popular > 0)
+  const strengthOf = createOpggStrength(picked)
 
-    return {
-      augmentId: item.id,
-      tier: item.tier,
-      performance: item.performance,
-      popular: item.popular,
-      rarity: rarity === undefined ? resources.augmentRarity(item.id) : rarities[rarity],
-      sortRanks: { default: 0, performance: 0, popular: 0 }
-    }
-  })
+  const ordered: OpggChampionDataKiwiAugment[] = picked
+    .map((item) => ({ item, strength: strengthOf(item) }))
+    .toSorted((a, b) => b.strength - a.strength)
+    .map(({ item, strength }) => {
+      const rarity = champion.augmentRarities?.get(item.id)
 
-  const orders = {
-    default: items.toSorted((a, b) => (a.tier ?? Infinity) - (b.tier ?? Infinity)),
-    performance: items.toSorted((a, b) => {
-      if (a.popular === 0 && b.popular !== 0) {
-        return 1
+      return {
+        augmentId: item.id,
+        tier: toAugmentTier(strength),
+        performance: item.performance,
+        popular: item.popular,
+        rarity: rarity === undefined ? resources.augmentRarity(item.id) : rarities[rarity]
       }
-
-      if (a.popular !== 0 && b.popular === 0) {
-        return -1
-      }
-
-      return b.performance - a.performance
-    }),
-    popular: items.toSorted((a, b) => b.popular - a.popular)
-  }
-
-  for (const key of ['default', 'performance', 'popular'] as const) {
-    for (const [index, item] of orders[key].entries()) {
-      item.sortRanks[key] = index
-    }
-  }
-
+    })
   const groups: OpggMayhemDetails['kiwiAugmentGroups'] = []
 
   for (const rarity of ['all', 'kSilver', 'kGold', 'kPrismatic'] as const) {
-    const augments = orders.default.filter((item) => rarity === 'all' || item.rarity === rarity)
+    const augments = ordered.filter((item) => rarity === 'all' || item.rarity === rarity)
 
     if (augments.length > 0) {
       groups.push({ rarity, augments })

@@ -8,6 +8,13 @@ gameAssets:
     gold: 黄金阶
     prismatic: 棱彩阶
     rarity: '{{rarity}}'
+    tiers:
+      SSS: 夯
+      SS: 顶级
+      S: 人上人
+      A: 还行
+      B: NPC
+      C: 拉完了
   summonerSpell:
     cooldown: 冷却时间：{{time}} 秒
     levelRequirement: 等级需求：{{level}}

@@ -16,6 +16,7 @@ export class TrayMenuController {
   ongoingGameWindowDevTrayItem!: MenuItem
   cdTimerWindowDevTrayItem!: MenuItem
   quickChatWindowDevTrayItem!: MenuItem
+  augmentOverlayWindowDevTrayItem!: MenuItem
   quitTrayItem!: MenuItem
   adjustAllWindowPositionsTrayItem!: MenuItem
 
@@ -66,6 +67,13 @@ export class TrayMenuController {
       enabled: windowManager.quickChatWindow.state.ready
     })
 
+    this.augmentOverlayWindowDevTrayItem = new MenuItem({
+      label: i18next.t('tray.dev.toggleAugmentOverlayWindowDevtools'),
+      type: 'normal',
+      click: () => windowManager.augmentOverlayWindow.toggleDevtools(),
+      enabled: windowManager.augmentOverlayWindow.state.ready
+    })
+
     this.adjustAllWindowPositionsTrayItem = new MenuItem({
       label: i18next.t('tray.adjustAllWindowPositions'),
       type: 'normal',
@@ -102,6 +110,7 @@ export class TrayMenuController {
           this.ongoingGameWindowDevTrayItem,
           this.cdTimerWindowDevTrayItem,
           this.quickChatWindowDevTrayItem,
+          this.augmentOverlayWindowDevTrayItem,
           {
             type: 'separator'
           },

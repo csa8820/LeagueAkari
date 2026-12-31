@@ -345,6 +345,14 @@ settings:
       reverseAdjustmentDirection:
         label: Reverse Adjustment Direction
         description: Reverse the direction of the timer adjustment. When the wheel is moved up, the time decreases, and when the wheel is moved down, the time increases. This only takes effect when the timer type is count-up mode.
+    augmentOverlay:
+      title: Augment Advice
+      enabled:
+        label: Enable augment advice
+        description: Shows advice above the cards when augments are offered in ARAM Mayhem. Requires borderless mode in the game.
+      toggleShortcut:
+        label: Toggle Shortcut
+        description: Also works in game. Press once to start and again to stop.
   misc:
     title: Misc
     respawnTimer:

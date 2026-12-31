@@ -139,10 +139,8 @@ opgg:
       label: First-place rate
     performance:
       label: Performance score
-      description: Augment performance reported by OP.GG.
     popular:
       label: Popularity score
-      description: Augment popularity reported by OP.GG.
     wins: Wins
     losses: Losses
   championTable:
@@ -227,17 +225,12 @@ opgg:
     coreItemText: Core Items
     itemText: Items
     augments: Augments
+    augmentHot: Hot
+    augmentTierNote: Tiers are converted from the OP.GG performance score and are comparable with QQ101. Hot only means often picked.
     augmentAll: All
     augmentGold: Gold
     augmentSilver: Silver
     augmentPrism: Prism
-    augmentPerformance: Perf.
-    augmentPopular: Popular
-    augmentSort:
-      default: Default
-      performance: Performance
-      popular: Popularity
-    showAdvancedStats: Show Advanced
     synergies: Synergies
     balance:
       title: Balance

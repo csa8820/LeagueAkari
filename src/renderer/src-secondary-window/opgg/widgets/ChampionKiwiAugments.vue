@@ -2,11 +2,11 @@
   <SettingsSection
     v-if="augments.length"
     section-id="augments"
-    class="@container"
     :title="t('opgg.champion.augments')"
+    :footer="t('opgg.champion.augmentTierNote')"
   >
     <template #headerSuffix>
-      <div class="flex max-w-full flex-col items-end gap-2">
+      <div class="flex max-w-full flex-wrap items-center justify-end gap-x-3 gap-y-2">
         <NRadioGroup v-model:value="augmentRarity" size="small" class="max-w-full">
           <NFlex :size="12" class="justify-end">
             <AugmentRarityRadio
@@ -14,141 +14,41 @@
               :key="group.rarity"
               :rarity="group.rarity"
             >
-              {{ group.rarityName }}
+              {{ t(`opgg.champion.${rarityLabels[group.rarity]}`) }}
             </AugmentRarityRadio>
           </NFlex>
         </NRadioGroup>
-
-        <div class="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
-          <NCheckbox size="small" v-model:checked="showAdvancedStats">
-            {{ t('opgg.champion.showAdvancedStats') }}
-          </NCheckbox>
-          <NSelect
-            v-model:value="augmentSort"
-            size="tiny"
-            :options="augmentSortOptions"
-            class="w-36! max-w-full"
-            :consistent-menu-width="false"
-            :render-label="renderLabel"
-          />
-          <ExpandButton v-if="selectedAugments.length > 16" v-model:expanded="isAugmentsExpanded" />
-        </div>
+        <ExpandButton v-model:expanded="isAugmentsExpanded" />
       </div>
     </template>
 
-    <div class="p-3">
-      <div
-        class="grid gap-x-6"
-        :class="{
-          'grid-cols-1 @min-[600px]:grid-cols-2': showAdvancedStats,
-          'grid-cols-2': !showAdvancedStats
-        }"
-      >
-        <RecommendationRow
-          v-for="(a, i) of selectedAugments.slice(0, isAugmentsExpanded ? Infinity : 16)"
-          :key="a.augmentId"
-          :rank="i + 1"
-        >
-          <div class="flex min-w-0 items-center gap-1">
-            <div
-              v-if="a.tier !== null"
-              class="mr-1 flex size-4 shrink-0 items-center justify-center rounded text-[11px]"
-              :class="TIER_COLOR[a.tier]"
-            >
-              {{ TIER_NAME[a.tier] }}
-            </div>
-            <AugmentLabel :augment-id="a.augmentId" :rarity="a.rarity" />
-          </div>
-
-          <template v-if="showAdvancedStats" #metrics>
-            <div class="flex items-center gap-1">
-              <StatisticPopover metric="performance" :value="a.performance">
-                <div
-                  class="bg-la-tint/10 text-la-fg flex h-4 shrink-0 items-center justify-center rounded px-1 text-[11px]"
-                >
-                  {{ t('opgg.champion.augmentPerformance') }}
-                  <span class="ml-1 font-bold">{{ a.performance }}</span>
-                </div>
-              </StatisticPopover>
-
-              <StatisticPopover metric="popular" :value="a.popular">
-                <div
-                  class="bg-la-tint/10 text-la-fg flex h-4 shrink-0 items-center justify-center rounded px-1 text-[11px]"
-                >
-                  {{ t('opgg.champion.augmentPopular') }}
-                  <span class="ml-1 font-bold">{{ a.popular }}</span>
-                </div>
-              </StatisticPopover>
-            </div>
-          </template>
-        </RecommendationRow>
-      </div>
-    </div>
+    <AugmentTierList :items="selectedAugments" :expanded="isAugmentsExpanded" />
   </SettingsSection>
 </template>
 
-<script setup lang="tsx">
+<script setup lang="ts">
 import SettingsSection from '@renderer-shared/components/settings-navigation/SettingsSection.vue'
-import AugmentLabel from '@secondary-window/components/champion-statistics/AugmentLabel.vue'
 import AugmentRarityRadio from '@secondary-window/components/champion-statistics/AugmentRarityRadio.vue'
-import RecommendationRow from '@secondary-window/components/champion-statistics/RecommendationRow.vue'
+import AugmentTierList from '@secondary-window/components/champion-statistics/AugmentTierList.vue'
+import ExpandButton from '@secondary-window/components/champion-statistics/ExpandButton.vue'
+import { useNamedAugment } from '@secondary-window/components/champion-statistics/use-named-augment'
 import type { OpggKiwiAugmentRarity } from '@shared/types/champion-data/opgg'
-import { ArrowSort16Filled } from '@vicons/fluent'
 import { useTranslation } from 'i18next-vue'
-import { NCheckbox, NFlex, NIcon, NRadioGroup, NSelect, SelectOption } from 'naive-ui'
-import { computed, ref, watch, watchEffect } from 'vue'
+import { NFlex, NRadioGroup } from 'naive-ui'
+import { computed, ref, watch } from 'vue'
 
 import { useOpggPage } from '../context'
-import ExpandButton from '@secondary-window/components/champion-statistics/ExpandButton.vue'
-import StatisticPopover from './StatisticPopover.vue'
 
 const { champion } = useOpggPage()
 const { t } = useTranslation()
 
+/** 选取份额，单位为百分比。平均每张约 0.7，每个英雄通常有十来张达到。 */
+const HOT_POPULARITY = 2
+
+const isNamed = useNamedAugment()
+
 const augmentRarity = ref<OpggKiwiAugmentRarity>()
-const augmentSort = ref<AugmentSort>('default')
-
-const TIER_NAME = {
-  0: 'S',
-  1: 'A',
-  2: 'B',
-  3: 'C',
-  4: 'D',
-  5: 'E',
-  6: 'F'
-}
-
-const TIER_COLOR = {
-  0: 'bg-violet-500 text-white dark:bg-violet-500 dark:text-white',
-  1: 'bg-blue-500 text-white dark:bg-blue-500 dark:text-white',
-  2: 'bg-emerald-500 text-white dark:bg-emerald-500 dark:text-white',
-  3: 'bg-yellow-600 text-white dark:bg-yellow-600 dark:text-white',
-  4: 'bg-gray-500 text-white dark:bg-gray-500 dark:text-white',
-  5: 'bg-gray-500 text-white dark:bg-gray-500 dark:text-white',
-  6: 'bg-gray-500 text-white dark:bg-gray-500 dark:text-white'
-}
-
-type AugmentSort = 'default' | 'performance' | 'popular'
-
-const augmentSortOptions = computed(() => [
-  { label: t('opgg.champion.augmentSort.default'), value: 'default' },
-  { label: t('opgg.champion.augmentSort.performance'), value: 'performance' },
-  { label: t('opgg.champion.augmentSort.popular'), value: 'popular' }
-])
-
-const renderLabel = (option: SelectOption) => {
-  return (
-    <div class="flex items-center">
-      <NIcon>
-        <ArrowSort16Filled />
-      </NIcon>
-      <span class="ml-1">{option.label as string}</span>
-    </div>
-  )
-}
-
 const isAugmentsExpanded = ref(false)
-const showAdvancedStats = ref(false)
 
 const rarityLabels = {
   all: 'augmentAll',
@@ -157,27 +57,25 @@ const rarityLabels = {
   kPrismatic: 'augmentPrism'
 } as const
 
-const augments = computed(
-  () =>
-    (champion.value?.kind === 'aram_mayhem' ? champion.value.kiwiAugmentGroups : []).map(
-      (group) => ({
-        rarity: group.rarity,
-        rarityName: t(`opgg.champion.${rarityLabels[group.rarity]}`),
-        augments: group.augments.toSorted(
-          (a, b) => a.sortRanks[augmentSort.value] - b.sortRanks[augmentSort.value]
-        )
-      })
-    ) ?? []
+const augments = computed(() =>
+  champion.value?.kind === 'aram_mayhem' ? champion.value.kiwiAugmentGroups : []
 )
 
 const selectedAugments = computed(() => {
-  const group = augments.value.find((group) => group.rarity === augmentRarity.value)
+  const group = augments.value.find(({ rarity }) => rarity === augmentRarity.value)
 
-  if (!group) {
-    return []
-  }
-
-  return group.augments
+  return (group?.augments ?? [])
+    .filter(({ augmentId }) => isNamed(augmentId))
+    .map(({ augmentId, tier, rarity, performance, popular }) => ({
+      augmentId,
+      rarity,
+      tier,
+      hot: popular >= HOT_POPULARITY,
+      stats: [
+        { label: t('opgg.statistics.performance.label'), value: String(performance) },
+        { label: t('opgg.statistics.popular.label'), value: String(popular) }
+      ]
+    }))
 })
 
 watch(
@@ -198,9 +96,13 @@ watch(
   { immediate: true }
 )
 
-watchEffect(() => {
-  if (!champion.value) {
-    isAugmentsExpanded.value = false
-  }
-})
+watch(
+  champion,
+  (value) => {
+    if (!value) {
+      isAugmentsExpanded.value = false
+    }
+  },
+  { immediate: true }
+)
 </script>

@@ -139,10 +139,8 @@ opgg:
       label: 第一名率
     performance:
       label: 强度评分
-      description: OP.GG 提供的强化表现指标。
     popular:
       label: 欢迎度评分
-      description: OP.GG 提供的强化热度指标。
     wins: 胜场
     losses: 负场
   championTable:
@@ -227,17 +225,12 @@ opgg:
     coreItemText: 核心装备
     itemText: 装备
     augments: 强化符文
+    augmentHot: 热
+    augmentTierNote: 档位按 OP.GG 的强度分换算，与 101 的档位可以直接比较。标「热」的只代表选的人多。
     augmentAll: 全部
     augmentGold: 黄金阶
     augmentSilver: 白银阶
     augmentPrism: 棱彩阶
-    augmentPerformance: 强度
-    augmentPopular: 欢迎度
-    augmentSort:
-      default: 默认
-      performance: 强度
-      popular: 欢迎度
-    showAdvancedStats: 显示进阶数据
     synergies: 搭配
     balance:
       title: 平衡性调整

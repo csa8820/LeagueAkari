@@ -115,27 +115,21 @@ export class MayhemDataSource {
     return hex.heroAugments(response?.data_details ?? '')
   }
 
+  /** 仅保留成装。来源的英雄统计混有散件、药水和鞋子，且不支持按成装筛选。 */
   async heroItems(patch: string, id: number, signal: AbortSignal) {
-    const params = { championid: id, augmentid: 255, ...sort }
-
-    const [all, boots] = await Promise.all([
+    const [all, finished] = await Promise.all([
       this._get(
         'hex_station_hero_equip_perf',
         patch,
-        { ...params, item_type: 0, hide_low_sample: 1 },
+        { championid: id, augmentid: 255, ...sort, item_type: 0, hide_low_sample: 1 },
         signal
       ),
-      this._get(
-        'hex_station_hero_equip_perf',
-        patch,
-        { ...params, item_type: 1, hide_low_sample: 0 },
-        signal
-      )
+      this.items(patch, signal, 'finished')
     ])
 
-    const bootIds = new Set(hex.heroItems(boots?.datadetails ?? '').map((item) => item.itemId))
+    const finishedIds = new Set(finished.map((item) => item.id))
 
-    return hex.heroItems(all?.datadetails ?? '').filter((row) => !bootIds.has(row.itemId))
+    return hex.heroItems(all?.datadetails ?? '').filter((row) => finishedIds.has(row.itemId))
   }
 
   async combos(patch: string, id: number, signal: AbortSignal) {
@@ -209,11 +203,16 @@ export class MayhemDataSource {
     return hex.timing(response?.datadetails ?? '')
   }
 
-  async relatives(patch: string, id: number, signal: AbortSignal) {
+  async relatives(
+    patch: string,
+    id: number,
+    signal: AbortSignal,
+    championId: number | 'all' = 'all'
+  ) {
     const response = await this._get(
       'hex_augments_relative',
       patch,
-      { augmentid: id, championid: 'all', relation_type: 255, ...sort },
+      { augmentid: id, championid: championId, relation_type: 255, ...sort },
       signal
     )
 

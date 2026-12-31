@@ -36,7 +36,12 @@ export function provideQq101Page(id: () => string) {
       return null
     }
 
-    const plan = buildQq101ItemSet(view, client.gameData.championName(pageState.value.entityId), t)
+    const plan = buildQq101ItemSet(
+      view,
+      client.gameData.championName(pageState.value.entityId),
+      t,
+      client.gameData.items
+    )
     return plan && (() => commands.setItemSet(plan))
   })
 

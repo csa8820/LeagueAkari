@@ -355,6 +355,26 @@ export const mainWindowTargets = [
     ]
   },
   {
+    groupKeys: ['settings.multiWindow.title', 'settings.multiWindow.augmentOverlay.title'],
+    targets: [
+      {
+        id: 'multi-window.augment-overlay',
+        labelKey: 'settings.multiWindow.augmentOverlay.title',
+        searchable: false
+      },
+      {
+        id: 'multi-window.augment-overlay.enabled',
+        labelKey: 'settings.multiWindow.augmentOverlay.enabled.label',
+        descriptionKey: 'settings.multiWindow.augmentOverlay.enabled.description'
+      },
+      {
+        id: 'multi-window.augment-overlay.shortcut',
+        labelKey: 'settings.multiWindow.augmentOverlay.toggleShortcut.label',
+        descriptionKey: 'settings.multiWindow.augmentOverlay.toggleShortcut.description'
+      }
+    ]
+  },
+  {
     groupKeys: ['settings.misc.title', 'settings.misc.respawnTimer.title'],
     targets: [
       {

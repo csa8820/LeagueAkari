@@ -7,6 +7,7 @@ import {
 } from '@main/native'
 import { IAkariShardInitDispose, Shard } from '@shared/akari-shard'
 import { GameClientHttpApiAxiosHelper } from '@shared/http-api-axios-helper/game-client'
+import type { PlayerList } from '@shared/types/game-client'
 import axios from 'axios'
 import https from 'https'
 import { z } from 'zod'
@@ -40,6 +41,7 @@ export class GameClientMain implements IAkariShardInitDispose {
 
   static GAME_CLIENT_PROCESS_NAME = GAME_CLIENT_PROCESS_NAME
   static GAME_CLIENT_BASE_URL = GAME_CLIENT_BASE_URL
+  static LIVE_DATA_TIMEOUT = 3000
 
   private readonly _logger: AkariLogger
   private readonly _settingService: SetterSettingService<GameClientSettings>
@@ -146,6 +148,19 @@ export class GameClientMain implements IAkariShardInitDispose {
 
   async getSettingsFileReadonlyOrWritable() {
     return this._settingsFileController.getMode()
+  }
+
+  /** 加载画面或对局结束时接口不可用，返回 null。 */
+  async getLivePlayers(): Promise<PlayerList[] | null> {
+    try {
+      const { data } = await this._gameClientApi.getLiveClientDataPlayerList({
+        signal: AbortSignal.timeout(GameClientMain.LIVE_DATA_TIMEOUT)
+      })
+
+      return data
+    } catch {
+      return null
+    }
   }
 
   static async isGameClientForeground() {

@@ -63,6 +63,7 @@ const config: StorybookConfig = {
           '@secondary-window': resolve('src/renderer/src-secondary-window'),
           '@ongoing-game-window': resolve('src/renderer/src-ongoing-game-window'),
           '@quick-chat-window': resolve('src/renderer/src-quick-chat-window'),
+          '@augment-overlay-window': resolve('src/renderer/src-augment-overlay-window'),
           '@cd-timer-window': resolve('src/renderer/src-cd-timer-window'),
           '@shared': resolve('src/shared'),
           '@renderer-shared': resolve('src/renderer-shared')

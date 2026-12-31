@@ -14,6 +14,7 @@ export class TrayStateWatcher {
     this._watchOngoingGameWindow()
     this._watchCdTimerWindow()
     this._watchQuickChatWindow()
+    this._watchAugmentOverlayWindow()
     this._watchLocale()
   }
 
@@ -80,6 +81,18 @@ export class TrayStateWatcher {
       () => windowManager.quickChatWindow.state.ready,
       (ready) => {
         this.menuController.quickChatWindowDevTrayItem.enabled = ready
+      },
+      { fireImmediately: true }
+    )
+  }
+
+  private _watchAugmentOverlayWindow() {
+    const { mobxUtils, windowManager } = this.context
+
+    mobxUtils.reaction(
+      () => windowManager.augmentOverlayWindow.state.ready,
+      (ready) => {
+        this.menuController.augmentOverlayWindowDevTrayItem.enabled = ready
       },
       { fireImmediately: true }
     )

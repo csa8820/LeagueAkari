@@ -1,3 +1,4 @@
+import type { AugmentTier } from '@shared/data-adapter/analysis/mayhem'
 import type { CurrentGamePage } from '@shared/shards/champion-data/automation'
 
 import type { OpggChampionDataPreferences } from '.'
@@ -85,17 +86,15 @@ export interface OpggRuneBuild {
   statShardIds: number[]
 }
 
-export type OpggAugmentSort = 'default' | 'performance' | 'popular'
-
 export type OpggKiwiAugmentRarity = 'all' | 'kSilver' | 'kGold' | 'kPrismatic'
 
 export interface OpggChampionDataKiwiAugment {
   augmentId: number
-  tier: number | null
+  /** 按强度分得出，不是来源的档位。 */
+  tier: AugmentTier
   performance: number
   popular: number
   rarity: Exclude<OpggKiwiAugmentRarity, 'all'> | null
-  sortRanks: Record<OpggAugmentSort, number>
 }
 
 export interface OpggItemSetGroup {

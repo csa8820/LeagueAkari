@@ -109,6 +109,10 @@ qq101:
     runes: 'Rune pages'
     summonerSpells: 'Summoner spells'
     skillOrder: 'Skill order'
+    sealedUltimate: With Back To Basics, skip R and put every point into basic abilities.
+    opggAramNote: QQ101 has no ARAM Mayhem data for this. These come from OP.GG ARAM statistics.
+    fullBuild: Full Build
+    fullBuildNote: The first three items are the core build from QQ101 and the rates belong to them. The rest is filled in by single item win rate.
     build: 'Item builds'
     matchups: 'Matchups'
     synergies: 'Partners'
@@ -116,7 +120,10 @@ qq101:
     tierStats: 'Tier statistics'
     durations: 'Game duration'
     jungle: 'Jungle routes'
-    augments: 'Champion augments'
+    augments: 'Augments'
+    pairs: Combos
+    pairsLoading: Finding the strongest combos…
+    pairWinRate: Win rate together
     starting: 'Starting items'
     boots: 'Boots'
     core: 'Core items'

@@ -64,6 +64,14 @@ export class RendererLinkProtocol {
         )
         break
 
+      case 'augment-overlay-window':
+        this._evaluateRendererProcess(
+          target,
+          windowManager.augmentOverlayWindow.window?.webContents,
+          code
+        )
+        break
+
       case 'ongoing-game-window':
         this._evaluateRendererProcess(
           target,

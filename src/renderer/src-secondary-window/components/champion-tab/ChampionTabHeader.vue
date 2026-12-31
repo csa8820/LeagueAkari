@@ -1,5 +1,5 @@
 <template>
-  <div class="champion-header">
+  <div class="champion-header" :class="{ 'champion-header--compact': compact }">
     <div class="relative flex min-w-0 flex-1 items-center gap-3 self-start">
       <slot name="identity" v-if="!championId" />
       <template v-else>
@@ -37,6 +37,8 @@ defineProps<{
   championId?: number
   tier: number | null
   position: { value: string; label: string } | null
+  /** 数据排成一行，减少占用的高度。 */
+  compact?: boolean
 }>()
 const resources = useAkariResourceProvider()
 const { getTierColors } = useTierTheme()
@@ -48,5 +50,11 @@ const { getTierColors } = useTierTheme()
 }
 .champion-header-stats {
   @apply relative flex w-54 shrink-0 flex-wrap-reverse justify-end gap-x-3 gap-y-1 self-end;
+}
+.champion-header--compact {
+  @apply min-h-0 items-center py-2;
+}
+.champion-header--compact .champion-header-stats {
+  @apply w-auto flex-nowrap self-center;
 }
 </style>

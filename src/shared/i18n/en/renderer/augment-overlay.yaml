@@ -1,0 +1,19 @@
+augmentOverlay:
+  best: Pick
+  reroll: Reroll
+  noData: No data
+  unrecognized: Not recognized
+  start: Start augment advice
+  stop: Stop augment advice
+  description: Shows advice above the cards when augments are offered and hides it after you pick. The screen is read on this device only.
+  shortcut: 'Shortcut: {{shortcut}}'
+  shortcutUnset: Set a shortcut in Settings → Multi-Window
+  unsupported: Windows only
+  status:
+    idle: On. Takes effect in ARAM Mayhem games.
+    waiting: Waiting for the next round
+    watching: Waiting for augment choices
+    showing: Showing advice
+    searching: Game window not found, retrying
+    failed: Can't read the game screen. Use borderless mode in the game settings.
+    windowed: Can't align with the cards in windowed mode. Use borderless mode in the game settings.

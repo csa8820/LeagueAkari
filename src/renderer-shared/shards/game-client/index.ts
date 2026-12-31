@@ -1,4 +1,5 @@
 import { Dep, IAkariShardInitDispose, Shard } from '@shared/akari-shard'
+import type { PlayerList } from '@shared/types/game-client'
 
 import { AkariIpcRenderer } from '../ipc'
 import { PiniaMobxUtilsRenderer } from '../pinia-mobx-utils'
@@ -52,6 +53,10 @@ export class GameClientRenderer implements IAkariShardInitDispose {
       'setSettingsFileReadonlyOrWritable',
       mode
     )
+  }
+
+  getLivePlayers(): Promise<PlayerList[] | null> {
+    return this._context.ipc.call(GAME_CLIENT_MAIN_NAMESPACE, 'getLivePlayers')
   }
 
   getSettingsFileReadonlyOrWritable() {

@@ -37,6 +37,13 @@
       <div class="bg-la-tint/10 my-2 h-px" />
       <div class="max-w-[min(400px,calc(100vw_-_48px))]" v-html="augmentDisplay.tooltipHtml" />
     </template>
+
+    <div
+      v-if="$slots.extra"
+      class="border-la-line/10 mt-2 border-0 border-t border-solid pt-2 text-xs"
+    >
+      <slot name="extra" />
+    </div>
   </NPopover>
   <div
     v-else

@@ -29,6 +29,7 @@
             @update:value="changePosition($event)"
           />
         </template>
+        <AugmentOverlayButton v-if="view.mode === 'aram_mayhem' && championId" />
         <Qq101PatchSelect
           class="version-filter ml-auto"
           :disabled="readOnly"
@@ -43,6 +44,7 @@
           <ChampionTabHeader
             v-if="!positionGate"
             :champion-id="championId"
+            :compact="view.mode === 'aram_mayhem'"
             :tier="
               summary && 'strengthTier' in summary && summary.strengthTier
                 ? Number(summary.strengthTier.slice(1))
@@ -245,17 +247,18 @@
                   v-for="section in panel.tables"
                   :key="section.title"
                   :section-id="kebabCase(section.title)"
-                  :title="t(`qq101.details.${section.title}`)"
+                  :title="t(`qq101.details.${isMayhemCore(section) ? 'fullBuild' : section.title}`)"
+                  :footer="isMayhemCore(section) ? t('qq101.details.fullBuildNote') : undefined"
                 >
                   <template #headerSuffix>
-                    <div class="flex max-w-full flex-wrap items-center justify-end gap-x-3 gap-y-2">
+                    <div class="flex max-w-full flex-wrap items-center justify-end gap-x-2 gap-y-2">
                       <NRadioGroup
                         v-if="panel.state.status === 'ready' && section.title === 'augments'"
                         v-model:value="rarity"
                         size="small"
                         :aria-label="t('qq101.rarity')"
                       >
-                        <NFlex :size="12" class="justify-end">
+                        <NFlex :size="6" class="justify-end">
                           <AugmentRarityRadio
                             v-for="option in augmentRarities"
                             :key="option"
@@ -271,7 +274,7 @@
                           view.mode === 'aram_mayhem' &&
                           view.kind === 'champion'
                         "
-                        class="w-27!"
+                        class="w-24!"
                         :value="view.stage"
                         :disabled="panel.state.status === 'loading'"
                         @update:value="changeAugmentStage"
@@ -319,6 +322,23 @@
                     v-else-if="section.rows.length === 0"
                     :description="t('qq101.empty')"
                   />
+                  <AugmentList
+                    v-else-if="section.title === 'augments'"
+                    :rows="augments"
+                    :pairs="augmentPairs"
+                    :expanded="expandedSections.has(section.title)"
+                    @open="openMayhem('augment', $event)"
+                  />
+                  <MayhemBuildList
+                    v-else-if="isMayhemCore(section)"
+                    :builds="
+                      builds.slice(
+                        0,
+                        expandedSections.has(section.title) ? Infinity : collapsedRowCount(section)
+                      )
+                    "
+                    @open="openMayhem('item', $event)"
+                  />
                   <RecommendationList
                     v-else
                     :section="section"
@@ -333,6 +353,24 @@
                     @champion="openChampion($event)"
                   />
                 </SettingsSection>
+              </template>
+              <template v-if="panel.key === 'heroAugments' && opggAram.available.value">
+                <MayhemSkillOrders :section="opggAram.section.value" @retry="opggAram.load" />
+                <OpggAramSection
+                  section-id="starting"
+                  title="starting"
+                  :section="opggAram.section.value"
+                  :select="(data) => pickCommonRows(data.starter_items)"
+                  @retry="opggAram.load"
+                >
+                  <template #default="{ ids }">
+                    <ItemSequence
+                      :item-ids="ids"
+                      :ordered="false"
+                      @open="openMayhem('item', $event)"
+                    />
+                  </template>
+                </OpggAramSection>
               </template>
               <Qq101ItemProgression
                 v-if="panel.key === 'build' && view.mode === 'ranked'"
@@ -456,6 +494,15 @@ import { useTranslation } from 'i18next-vue'
 import kebabCase from 'lodash/kebabCase'
 import { NButton, NFlex, NRadio, NRadioGroup, NScrollbar } from 'naive-ui'
 import { computed, ref } from 'vue'
+import AugmentOverlayButton from '../AugmentOverlayButton.vue'
+import AugmentList from './AugmentList.vue'
+import ItemSequence from './ItemSequence.vue'
+import MayhemBuildList from './MayhemBuildList.vue'
+import MayhemSkillOrders from './MayhemSkillOrders.vue'
+import OpggAramSection from './OpggAramSection.vue'
+import { useAugmentPairs } from './use-augment-pairs'
+import { pickCommonRows, useOpggAram } from './use-opgg-aram'
+import { getMayhemBuilds } from '@secondary-window/shards/champion-data/qq101/mayhem-builds'
 import RecommendationList from './RecommendationList.vue'
 import WinRateChart from './WinRateChart.vue'
 import ChampionSectionNavigation from '@secondary-window/components/champion-tab/ChampionSectionNavigation.vue'
@@ -564,7 +611,43 @@ const positions = computed(() =>
     : []
 )
 
-const collapsedRowCount = (table: DetailTable) => (table.title === 'skillOrder' ? 2 : 5)
+const collapsedRowCounts: Partial<Record<string, number>> = { skillOrder: 2, items: 10 }
+const collapsedRowCount = (table: DetailTable) => collapsedRowCounts[table.title] ?? 5
+
+const isMayhemCore = (table: DetailTable) =>
+  view.value.mode === 'aram_mayhem' && table.title === 'core'
+
+const builds = computed(() =>
+  view.value.mode === 'aram_mayhem' && view.value.kind === 'champion'
+    ? getMayhemBuilds(view.value.sections, lcs.gameData.items)
+    : []
+)
+
+const opggAram = useOpggAram(() =>
+  view.value.mode === 'aram_mayhem' && view.value.kind === 'champion' ? view.value.entityId : null
+)
+
+const augmentPairs = useAugmentPairs(() => {
+  if (view.value.mode !== 'aram_mayhem' || view.value.kind !== 'champion') {
+    return null
+  }
+
+  const { patch, entityId, sections } = view.value
+  const baseWinRate = sections.summary.status === 'ready' ? sections.summary.data[0]?.winRate : null
+
+  return baseWinRate ? { patch, championId: entityId, baseWinRate } : null
+})
+
+const augments = computed(() => {
+  if (view.value.mode !== 'aram_mayhem' || view.value.kind !== 'champion') {
+    return []
+  }
+
+  const { heroAugments } = view.value.sections
+  return heroAugments.status === 'ready'
+    ? heroAugments.data.filter((row) => rarity.value === 'all' || row.rarity === rarity.value)
+    : []
+})
 
 const team = ref(100)
 const camp = ref('all')

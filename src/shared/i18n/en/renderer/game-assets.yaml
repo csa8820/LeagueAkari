@@ -11,6 +11,13 @@ gameAssets:
     prismatic: Prismatic
     eventChoice: Event Choice
     rarity: '{{rarity}}'
+    tiers:
+      SSS: Broken
+      SS: Elite
+      S: Strong
+      A: Decent
+      B: Filler
+      C: Trash
 sharedUi:
   copyableText:
     copy: Copy

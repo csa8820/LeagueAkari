@@ -44,6 +44,7 @@
         v-if="preferences.mode === 'aram_mayhem' && board === 'items'"
         v-model:value="itemType"
       />
+      <AugmentOverlayButton v-if="preferences.mode === 'aram_mayhem'" />
     </div>
     <div
       v-if="preferences.mode === 'aram_mayhem' && board === 'synergies'"
@@ -80,6 +81,7 @@ import type { Qq101ChampionDataPreferences } from '@shared/types/champion-data'
 import type { Qq101PairQuery, Qq101Role } from '@shared/http-api-axios-helper/qq101'
 import Qq101ChampionSelect from '../filters/Qq101ChampionSelect.vue'
 import '@secondary-window/components/query-filter/filter-row.css'
+import AugmentOverlayButton from '../AugmentOverlayButton.vue'
 import { useTranslation } from 'i18next-vue'
 import type { RankingBoard } from '@secondary-window/shards/champion-data/qq101/types'
 import Qq101ModeSelect from '../filters/Qq101ModeSelect.vue'

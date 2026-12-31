@@ -107,6 +107,10 @@ qq101:
     runes: '符文方案'
     summonerSpells: '召唤师技能'
     skillOrder: '技能加点'
+    sealedUltimate: 选了「回归基本功」就不用点 R，点数全部加给基础技能。
+    opggAramNote: 101 没有这项海克斯大乱斗数据，以上来自 OP.GG 极地大乱斗。
+    fullBuild: 完整出装
+    fullBuildNote: 前三件是 101 统计的核心装，胜率和选取率只属于这三件；后两件和鞋子按该英雄的单件胜率补齐。
     build: '出装'
     matchups: '对线数据'
     synergies: '最佳搭档'
@@ -114,7 +118,10 @@ qq101:
     tierStats: '分段位统计'
     durations: '对局时长统计'
     jungle: '打野路线'
-    augments: '英雄专属强化'
+    augments: '海克斯'
+    pairs: 神搭配
+    pairsLoading: 正在查找最强搭配…
+    pairWinRate: 一起拿的胜率
     starting: '出门装'
     boots: '鞋子'
     core: '核心装'

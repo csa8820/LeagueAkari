@@ -1,0 +1,19 @@
+augmentOverlay:
+  best: 选它
+  reroll: 重随
+  noData: 没数据
+  unrecognized: 没认出这张
+  start: 启动选卡推荐
+  stop: 关闭选卡推荐
+  description: 对局中出现海克斯选择时，在卡片上方显示推荐，选完自动收起。画面只在本机识别。
+  shortcut: '快捷键：{{shortcut}}'
+  shortcutUnset: 可在 设置 → 窗口管理 中指定快捷键
+  unsupported: 仅支持 Windows
+  status:
+    idle: 已启动，进入海克斯大乱斗后生效
+    waiting: 等待下一轮海克斯
+    watching: 等待选取界面出现
+    showing: 正在显示推荐
+    searching: 未找到游戏窗口，正在重试
+    failed: 读取不到游戏画面，请在游戏设置中改用无边框模式
+    windowed: 窗口模式下无法对齐卡片，请在游戏设置中改用无边框模式

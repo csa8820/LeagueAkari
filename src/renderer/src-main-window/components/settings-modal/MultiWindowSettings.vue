@@ -258,6 +258,38 @@
           </div>
         </template>
       </SettingsSection>
+      <SettingsSection
+        setting-id="multi-window.augment-overlay"
+        :title="t('settings.multiWindow.augmentOverlay.title')"
+      >
+        <SettingsRow
+          setting-id="multi-window.augment-overlay.enabled"
+          :disabled="as.platform !== 'win32'"
+          :label="t('settings.multiWindow.augmentOverlay.enabled.label')"
+          :label-description="t('settings.multiWindow.augmentOverlay.enabled.description')"
+          :label-width="400"
+        >
+          <NSwitch
+            size="small"
+            :disabled="as.platform !== 'win32'"
+            :value="augmentRecognitionStore.settings.enabled"
+            @update:value="(val) => augmentRecognition.setEnabled(val)"
+          />
+        </SettingsRow>
+        <SettingsRow
+          setting-id="multi-window.augment-overlay.shortcut"
+          :disabled="!as.nativeSupport.nativeInput.available"
+          :label="t('settings.multiWindow.augmentOverlay.toggleShortcut.label')"
+          :label-description="t('settings.multiWindow.augmentOverlay.toggleShortcut.description')"
+          :label-width="400"
+        >
+          <ShortcutSelector
+            :target-id="AugmentRecognitionRenderer.TOGGLE_SHORTCUT_TARGET_ID"
+            :shortcut-id="augmentRecognitionStore.settings.toggleShortcut"
+            @update:shortcut-id="(id) => augmentRecognition.setToggleShortcut(id)"
+          />
+        </SettingsRow>
+      </SettingsSection>
     </div>
   </NScrollbar>
 </template>
@@ -267,6 +299,8 @@ import SettingsRow from '@renderer-shared/components/settings-navigation/Setting
 import SettingsSection from '@renderer-shared/components/settings-navigation/SettingsSection.vue'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
+import { AugmentRecognitionRenderer } from '@renderer-shared/shards/augment-recognition'
+import { useAugmentRecognitionStore } from '@renderer-shared/shards/augment-recognition/store'
 import {
   AkariCdTimerWindow,
   AkariSecondaryWindow,
@@ -300,8 +334,10 @@ const as = useAppCommonStore()
 const secondaryWindowStore = useSecondaryWindowStore()
 const ogws = useOngoingGameWindowStore()
 const ctws = useCdTimerWindowStore()
+const augmentRecognitionStore = useAugmentRecognitionStore()
 
 const wm = useInstance(WindowManagerRenderer)
+const augmentRecognition = useInstance(AugmentRecognitionRenderer)
 
 const setAutoShowStages = (values: (string | number)[]) => {
   return wm.secondaryWindow.setAutoShowStages(

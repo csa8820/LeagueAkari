@@ -22,6 +22,10 @@ export class GameClientIpcHandlers {
       }
     )
 
+    ipc.onCall(namespace, 'getLivePlayers', () => {
+      return this.gameClient.getLivePlayers()
+    })
+
     ipc.onCall(namespace, 'getSettingsFileReadonlyOrWritable', async () => {
       return this.gameClient.getSettingsFileReadonlyOrWritable()
     })

@@ -6,6 +6,7 @@ import { AkariApiMain } from '@main/shards/akari-api'
 import { AkariNavigationMain } from '@main/shards/akari-navigation'
 import { AkariProtocolMain } from '@main/shards/akari-protocol'
 import { AppCommonMain } from '@main/shards/app-common'
+import { AugmentRecognitionMain } from '@main/shards/augment-recognition'
 import { AutoChampionConfigMain } from '@main/shards/auto-champ-config'
 import { AutoGameflowMain } from '@main/shards/auto-gameflow'
 import { AutoMiscMain } from '@main/shards/auto-misc'
@@ -330,6 +331,7 @@ export function bootstrap() {
     manager.use(StorageMain)
 
     manager.use(AkariProtocolMain)
+    manager.use(AugmentRecognitionMain)
     manager.use(GameClientMain)
     manager.use(LeagueClientMain)
     manager.use(LeagueClientUxMain)

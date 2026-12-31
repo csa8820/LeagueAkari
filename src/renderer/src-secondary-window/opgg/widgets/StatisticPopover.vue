@@ -9,10 +9,6 @@
         <span>{{ t(`opgg.statistics.${metric}.label`) }}</span>
         <span class="tabular-nums">{{ value }}</span>
       </div>
-      <div v-if="metric === 'performance' || metric === 'popular'" class="text-la-fg/65">
-        {{ t(`opgg.statistics.${metric}.description`) }}
-      </div>
-
       <div v-if="play != null" class="mt-2 flex justify-between gap-6">
         <span>{{ t('opgg.statistics.plays.label') }}</span>
         <span class="tabular-nums">{{ play.toLocaleString() }}</span>
@@ -47,8 +43,6 @@ defineProps<{
     | 'plays'
     | 'averagePlace'
     | 'firstPlaceRate'
-    | 'performance'
-    | 'popular'
   value: string | number
   play?: number | null
   record?: Pick<OpggChampionDataRow, 'win' | 'loss'>

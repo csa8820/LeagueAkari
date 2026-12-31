@@ -1,0 +1,6 @@
+PP-OCRv5_mobile_rec
+Source: https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx
+License: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+pp-ocrv5-mobile-rec.onnx is the unmodified inference.onnx.
+pp-ocrv5-mobile-rec.txt is the character list extracted from inference.yml.

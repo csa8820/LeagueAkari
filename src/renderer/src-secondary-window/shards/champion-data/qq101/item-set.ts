@@ -1,10 +1,14 @@
+import type { MayhemItemInfo } from '@shared/data-adapter/analysis/mayhem'
+
 import type { RecommendedItemSet } from '../source-contract'
+import { getMayhemBuilds } from './mayhem-builds'
 import type { Qq101DetailView } from './types'
 
 export function buildQq101ItemSet(
   view: Qq101DetailView,
   championName: string,
-  t: (key: string, values?: { order: number }) => string
+  t: (key: string, values?: { order: number }) => string,
+  catalog: Readonly<Record<number, MayhemItemInfo | undefined>>
 ): RecommendedItemSet | null {
   const groups: RecommendedItemSet['groups'] = []
   const title = [`[${t('common:appName')}] ${championName}`, t(`qq101.modes.${view.mode}`)]
@@ -58,7 +62,9 @@ export function buildQq101ItemSet(
       )
       addCombinations(
         t('qq101.details.core'),
-        combos.data.core.map((row) => ({ itemIds: row.ids }))
+        getMayhemBuilds(view.sections, catalog).map(({ core, later, boots }) => ({
+          itemIds: [...core, ...later, ...(boots === null ? [] : [boots])]
+        }))
       )
     }
 

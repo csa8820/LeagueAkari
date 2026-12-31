@@ -343,6 +343,14 @@ settings:
       reverseAdjustmentDirection:
         label: 反转时间调整方向
         description: 调整计时器时间时，反转方向。滑轮上移减少，下移增加
+    augmentOverlay:
+      title: 海克斯选卡推荐
+      enabled:
+        label: 启用选卡推荐
+        description: 海克斯大乱斗中出现海克斯选择时，在卡片上方显示推荐。需启用游戏的无边框模式
+      toggleShortcut:
+        label: 开关快捷键
+        description: 在游戏中也可以使用，按一次启动，再按一次关闭
   misc:
     title: 其他
     respawnTimer:

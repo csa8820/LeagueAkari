@@ -9,6 +9,7 @@ tray:
     toggleOngoingGameWindowDevtools: Toggle DevTools - Ongoing Game Window
     toggleCdTimerWindowDevtools: Toggle DevTools - Cooldown Timer Window
     toggleQuickChatWindowDevtools: Toggle DevTools - Quick Chat Window
+    toggleAugmentOverlayWindowDevtools: Toggle DevTools - Augment Overlay Window
   adjustAllWindowPositions: Adjust All Window Positions
 
 windowOpenHandler:

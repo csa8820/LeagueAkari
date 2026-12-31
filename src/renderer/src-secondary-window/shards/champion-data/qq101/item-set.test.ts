@@ -32,7 +32,7 @@ it('keeps Rift combinations together and later purchases in separate candidate l
     }
   }
 
-  const plan = buildQq101ItemSet(view, 'Katarina', translate)
+  const plan = buildQq101ItemSet(view, 'Katarina', translate, {})
   expect(plan?.groups.map((group) => group.itemIds)).toEqual([
     [1056, 2003, 2003],
     [3115, 4645, 3089],
@@ -42,10 +42,10 @@ it('keeps Rift combinations together and later purchases in separate candidate l
   expect(plan?.groups.slice(-2).map((group) => group.title)).toEqual(['4', '6'])
 
   view.sections.build = { status: 'loading' }
-  expect(buildQq101ItemSet(view, 'Katarina', translate)).toBeNull()
+  expect(buildQq101ItemSet(view, 'Katarina', translate, {})).toBeNull()
 })
 
-it('waits for both Mayhem equipment sections and keeps triples together', () => {
+it('waits for both Mayhem equipment sections and puts the most common triple first', () => {
   const view = loadingDetailView(55, { mode: 'aram_mayhem', kind: 'champion', patch: '16.24' })
   if (view.mode !== 'aram_mayhem' || view.kind !== 'champion') {
     throw new Error('Expected a Mayhem champion')
@@ -53,17 +53,22 @@ it('waits for both Mayhem equipment sections and keeps triples together', () => 
 
   view.sections.combos = {
     status: 'ready',
-    data: { core: combinations('3089,4645,6655_1_52.56_0.7_14.12_437075'), boots: [] }
+    data: {
+      core: combinations(
+        '3089,3157,6655_1_55.1_3.2_2.45_75000#3089,4645,6655_2_52.56_0.7_14.12_437075'
+      ),
+      boots: []
+    }
   }
   view.sections.heroItems = { status: 'loading' }
 
-  expect(buildQq101ItemSet(view, 'Katarina', translate)).toBeNull()
+  expect(buildQq101ItemSet(view, 'Katarina', translate, {})).toBeNull()
 
   view.sections.heroItems = {
     status: 'ready',
     data: heroItems('123430_56.94_1.0_31074_17695_高样本')
   }
   expect(
-    buildQq101ItemSet(view, 'Katarina', translate)?.groups.map((group) => group.itemIds)
-  ).toEqual([[3089, 4645, 6655], [123430]])
+    buildQq101ItemSet(view, 'Katarina', translate, {})?.groups.map((group) => group.itemIds)
+  ).toEqual([[6655, 4645, 3089], [6655, 3157, 3089], [123430]])
 })
