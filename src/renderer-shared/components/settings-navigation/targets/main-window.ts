@@ -870,13 +870,16 @@ export const mainWindowTargets = [
     groupKeys: ['toolkit.home.title', 'toolkit.home.in-game-send'],
     targets: [
       {
+        id: 'toolkit.in-game-send.quick-chat',
+        labelKey: 'toolkit.inGameSend.quickChat.title'
+      },
+      {
         id: 'toolkit.in-game-send.presets',
         labelKey: 'toolkit.inGameSend.presets.title',
         keywordKeys: [
           'toolkit.inGameSend.presets.rating.label',
           'toolkit.inGameSend.presets.jungle.label',
           'toolkit.inGameSend.presets.premade.label',
-          'toolkit.inGameSend.presets.fixedText.label',
           'toolkit.inGameSend.presets.customTemplate.label',
           'toolkit.inGameSend.presets.nameDisplayStrategy.title',
           'toolkit.inGameSend.presets.rating.displayOptions.winRate.label',
@@ -895,14 +898,37 @@ export const mainWindowTargets = [
           'toolkit.inGameSend.presets.jungle.displayOptions.firstClearDistribution.label',
           'toolkit.inGameSend.presets.jungle.displayOptions.earlyGank.label',
           'toolkit.inGameSend.presets.jungle.displayOptions.dragonControl.label',
-          'toolkit.inGameSend.presets.jungle.displayOptions.monsterControl.label',
-          'toolkit.inGameSend.presets.fixedText.shortcutLabel'
+          'toolkit.inGameSend.presets.jungle.displayOptions.monsterControl.label'
         ]
       },
       {
         id: 'toolkit.in-game-send.settings',
         labelKey: 'toolkit.inGameSend.settings.title',
         searchable: false
+      }
+    ]
+  },
+  {
+    groupKeys: [
+      'toolkit.home.title',
+      'toolkit.home.in-game-send',
+      'toolkit.inGameSend.quickChat.title'
+    ],
+    targets: [
+      {
+        id: 'toolkit.in-game-send.quick-chat.shortcut',
+        labelKey: 'toolkit.inGameSend.quickChat.shortcut.label',
+        descriptionKey: 'toolkit.inGameSend.quickChat.shortcut.description'
+      },
+      {
+        id: 'toolkit.in-game-send.quick-chat.template',
+        labelKey: 'toolkit.inGameSend.quickChat.template.label',
+        descriptionKey: 'toolkit.inGameSend.quickChat.template.description'
+      },
+      {
+        id: 'toolkit.in-game-send.quick-chat.phrases',
+        labelKey: 'toolkit.inGameSend.quickChat.phrases.label',
+        descriptionKey: 'toolkit.inGameSend.quickChat.phrases.description'
       }
     ]
   },

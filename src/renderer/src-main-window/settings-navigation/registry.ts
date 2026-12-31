@@ -327,6 +327,16 @@ const destinations = {
   'toolkit.client.league-client-ux.adjust-window-size': {
     route: { name: 'toolkit', section: 'client' }
   },
+  'toolkit.in-game-send.quick-chat': { route: { name: 'toolkit', section: 'in-game-send' } },
+  'toolkit.in-game-send.quick-chat.shortcut': {
+    route: { name: 'toolkit', section: 'in-game-send' }
+  },
+  'toolkit.in-game-send.quick-chat.template': {
+    route: { name: 'toolkit', section: 'in-game-send' }
+  },
+  'toolkit.in-game-send.quick-chat.phrases': {
+    route: { name: 'toolkit', section: 'in-game-send' }
+  },
   'toolkit.in-game-send.presets': { route: { name: 'toolkit', section: 'in-game-send' } },
   'toolkit.in-game-send.settings': { route: { name: 'toolkit', section: 'in-game-send' } },
   'toolkit.in-game-send.settings.cancel-shortcut': {

@@ -56,6 +56,14 @@ export class RendererLinkProtocol {
         this._evaluateRendererProcess(target, windowManager.cdTimerWindow.window?.webContents, code)
         break
 
+      case 'quick-chat-window':
+        this._evaluateRendererProcess(
+          target,
+          windowManager.quickChatWindow.window?.webContents,
+          code
+        )
+        break
+
       case 'ongoing-game-window':
         this._evaluateRendererProcess(
           target,

@@ -3,6 +3,7 @@ import type { AkariCdTimerWindow } from './cd-timer-window/windows'
 import type { WindowManagerMainContext } from './context'
 import type { AkariMainWindow } from './main-window/window'
 import type { AkariOngoingGameWindow } from './ongoing-game-window/window'
+import type { AkariQuickChatWindow } from './quick-chat-window/window'
 import type { AkariSecondaryWindow } from './secondary-window/window'
 
 interface WindowManagerWindows {
@@ -10,6 +11,7 @@ interface WindowManagerWindows {
   secondaryWindow: AkariSecondaryWindow
   ongoingGameWindow: AkariOngoingGameWindow
   cdTimerWindow: AkariCdTimerWindow
+  quickChatWindow: AkariQuickChatWindow
 }
 
 export class WindowManagerLifecycleController {
@@ -53,6 +55,7 @@ export class WindowManagerLifecycleController {
     await this._windows.secondaryWindow.onInit()
     await this._windows.ongoingGameWindow.onInit()
     await this._windows.cdTimerWindow.onInit()
+    await this._windows.quickChatWindow.onInit()
   }
 
   finish() {

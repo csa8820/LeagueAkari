@@ -17,6 +17,13 @@
             "libraries": [],
         },
         {
+            "target_name": "akari-key-guard-win64",
+            "sources": [
+                "./src/key-guard/key-guard.c"
+            ],
+            "libraries": ["-luser32"],
+        },
+        {
             "target_name": "akari-tools-win64",
             "sources": [
                 "./src/tools/tools.cc"

@@ -15,6 +15,7 @@ export class TrayMenuController {
   secondaryWindowDevTrayItem!: MenuItem
   ongoingGameWindowDevTrayItem!: MenuItem
   cdTimerWindowDevTrayItem!: MenuItem
+  quickChatWindowDevTrayItem!: MenuItem
   quitTrayItem!: MenuItem
   adjustAllWindowPositionsTrayItem!: MenuItem
 
@@ -58,6 +59,13 @@ export class TrayMenuController {
       enabled: windowManager.cdTimerWindow.settings.enabled
     })
 
+    this.quickChatWindowDevTrayItem = new MenuItem({
+      label: i18next.t('tray.dev.toggleQuickChatWindowDevtools'),
+      type: 'normal',
+      click: () => windowManager.quickChatWindow.toggleDevtools(),
+      enabled: windowManager.quickChatWindow.state.ready
+    })
+
     this.adjustAllWindowPositionsTrayItem = new MenuItem({
       label: i18next.t('tray.adjustAllWindowPositions'),
       type: 'normal',
@@ -66,6 +74,7 @@ export class TrayMenuController {
         windowManager.secondaryWindow.repositionWindowIfInvisible()
         windowManager.ongoingGameWindow.repositionWindowIfInvisible()
         windowManager.cdTimerWindow.repositionWindowIfInvisible()
+        windowManager.quickChatWindow.repositionWindowIfInvisible()
       }
     })
 
@@ -92,6 +101,7 @@ export class TrayMenuController {
           this.secondaryWindowDevTrayItem,
           this.ongoingGameWindowDevTrayItem,
           this.cdTimerWindowDevTrayItem,
+          this.quickChatWindowDevTrayItem,
           {
             type: 'separator'
           },

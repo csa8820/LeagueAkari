@@ -347,6 +347,31 @@ toolkit:
         description: 观战失败 {{reason}}
     failedToLoadFriends: 无法加载好友列表
   inGameSend:
+    quickChat:
+      title: 一键喊话
+      shortcut:
+        label: 呼出快捷键
+        description: 在游戏中按住以显示喊话面板，松开后关闭
+      template:
+        label: 喊话模版
+        description: 切换后，游戏内面板会使用所选模版的内容
+        create: 新建模版
+        delete: 删除模版
+        deleteConfirm: 确定删除模版「{{name}}」吗？
+        name: 模版名称
+        newName: 模版 {{index}}
+        unnamed: 未命名
+      phrases:
+        label: 喊话内容
+        description: 序号对应面板中的数字键 1-7，留空的条目不会显示。默认发送给队伍，在内容前加上“/all ”（含空格）可发送给所有人
+        placeholder: 输入喊话内容
+        inputLabel: 第 {{slot}} 条喊话内容
+        saveFailed: 保存失败
+      usage: 按住快捷键显示面板，同时按 1-7 或点击条目即可发送，可以连续按多个数字依次发送。松开快捷键后面板关闭。面板显示时可拖动标题栏调整位置。
+      unavailable: 当前「一键喊话」不可用，{{reason}}。
+      panel:
+        close: 关闭
+        empty: 尚未设置喊话内容
     settings:
       title: 发送设置
       cancelShortcut:
@@ -495,41 +520,6 @@ toolkit:
       premade:
         label: 组队状况
         description: 识别队伍内开黑组合，按组别展示成员。
-      fixedText:
-        label: 固定文案
-        empty:
-          description: 还没有固定文案。新增一条后，设置标题、快捷键和多行内容即可发送。
-          action: 新增固定文案
-        listTitle: 文案列表
-        addLimitReached: 最多只能创建 {{count}} 条固定文案
-        unnamed: 未命名
-        unsaved: 有未保存的修改
-        editTitle: 编辑标题
-        expand: 放大编辑
-        expandedTitle: 编辑固定文案：{{title}}
-        editorLoadFailed: Monaco 编辑器加载失败：{{reason}}
-        shortcutLabel: 快捷键
-        shortcutDescription: 按下后发送此条已保存的固定文案
-        save: 保存
-        revert: 还原
-        saved: 已保存
-        saveFailed: 保存失败
-        createFailed: 新增失败
-        delete: 删除
-        deleted: 已删除
-        deleteFailed: 删除失败
-        deleteConfirm: 确认删除？
-        dragHandle: 拖动“{{title}}”调整顺序
-        sendToGame: 发送到游戏
-        sendToChat: 发送到聊天
-        send: 发送
-        sendSucceeded: 已提交发送
-        sendSucceededWithTitle: 已提交发送（固定文案：{{title}}）
-        disabled:
-          noSelection: 请选择一条固定文案
-          saveFirst: 请先保存当前修改
-          draftOnly: 草稿模式不可发送
-          unavailable: 仅可在英雄选择、房间或游戏内使用
       customTemplate:
         label: 自定义模板
         risk:

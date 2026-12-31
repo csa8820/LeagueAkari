@@ -1,14 +1,16 @@
 import {
+  IN_GAME_SEND_QUICK_CHAT_DEFAULT_SHORTCUT,
   type InGameSendCustomTemplateItem,
   type InGameSendCustomTemplateLastError,
-  type InGameSendFixedTextPresetItem,
   type InGameSendJunglePresetOptions,
   type InGameSendPremadePresetOptions,
+  type InGameSendQuickChatPanel,
+  type InGameSendQuickChatTemplate,
   type InGameSendRatingPresetOptions,
   createDefaultInGameSendCustomTemplateItems,
-  createDefaultInGameSendFixedTextPresetItems,
   createDefaultInGameSendJunglePresetOptions,
   createDefaultInGameSendPremadePresetOptions,
+  createDefaultInGameSendQuickChatTemplates,
   createDefaultInGameSendRatingPresetOptions
 } from '@shared/shards/in-game-send'
 import { makeAutoObservable, observableRef } from 'mobx'
@@ -20,10 +22,11 @@ export class InGameSendSettings {
   junglePresetOptions: InGameSendJunglePresetOptions = createDefaultInGameSendJunglePresetOptions()
   premadePresetOptions: InGameSendPremadePresetOptions =
     createDefaultInGameSendPremadePresetOptions()
-  fixedTextPresetItems: InGameSendFixedTextPresetItem[] =
-    createDefaultInGameSendFixedTextPresetItems()
   customTemplateRiskNoticeShown = false
   customTemplateItems: InGameSendCustomTemplateItem[] = createDefaultInGameSendCustomTemplateItems()
+  quickChatShortcut: string = IN_GAME_SEND_QUICK_CHAT_DEFAULT_SHORTCUT
+  quickChatTemplateId = 'normal'
+  quickChatTemplates: InGameSendQuickChatTemplate[] = createDefaultInGameSendQuickChatTemplates()
 
   setCancelShortcut(shortcut: string | null) {
     this.cancelShortcut = shortcut
@@ -38,8 +41,8 @@ export class InGameSendSettings {
       ratingPresetOptions: observableRef,
       junglePresetOptions: observableRef,
       premadePresetOptions: observableRef,
-      fixedTextPresetItems: observableRef,
-      customTemplateItems: observableRef
+      customTemplateItems: observableRef,
+      quickChatTemplates: observableRef
     })
   }
 }
@@ -59,6 +62,12 @@ export class InGameSendState {
    */
   premadeIndices: number[] = []
 
+  /** 游戏内喊话面板，null 代表未打开 */
+  quickChatPanel: InGameSendQuickChatPanel | null = null
+
+  /** 等待发送的喊话位，允许重复 */
+  quickChatPendingSlots: number[] = []
+
   setRatingPuuids(puuids: string[]) {
     this.ratingPuuids = [...puuids]
   }
@@ -69,6 +78,14 @@ export class InGameSendState {
 
   setPremadeIndices(indices: number[]) {
     this.premadeIndices = [...indices]
+  }
+
+  setQuickChatPanel(panel: InGameSendQuickChatPanel | null) {
+    this.quickChatPanel = panel
+  }
+
+  setQuickChatPendingSlots(slots: number[]) {
+    this.quickChatPendingSlots = slots
   }
 
   clearPresetSelections() {
@@ -99,7 +116,9 @@ export class InGameSendState {
       ratingPuuids: observableRef,
       junglePuuids: observableRef,
       premadeIndices: observableRef,
-      customTemplateLastErrors: observableRef
+      customTemplateLastErrors: observableRef,
+      quickChatPanel: observableRef,
+      quickChatPendingSlots: observableRef
     })
   }
 }

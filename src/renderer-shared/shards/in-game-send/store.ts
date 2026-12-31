@@ -1,9 +1,11 @@
 import {
+  IN_GAME_SEND_QUICK_CHAT_DEFAULT_SHORTCUT,
   type InGameSendCustomTemplateLastError,
+  type InGameSendQuickChatPanel,
   createDefaultInGameSendCustomTemplateItems,
-  createDefaultInGameSendFixedTextPresetItems,
   createDefaultInGameSendJunglePresetOptions,
   createDefaultInGameSendPremadePresetOptions,
+  createDefaultInGameSendQuickChatTemplates,
   createDefaultInGameSendRatingPresetOptions
 } from '@shared/shards/in-game-send'
 import { defineStore } from 'pinia'
@@ -16,9 +18,11 @@ export const useInGameSendStore = defineStore('shard:in-game-send-renderer', () 
     ratingPresetOptions: createDefaultInGameSendRatingPresetOptions(),
     junglePresetOptions: createDefaultInGameSendJunglePresetOptions(),
     premadePresetOptions: createDefaultInGameSendPremadePresetOptions(),
-    fixedTextPresetItems: createDefaultInGameSendFixedTextPresetItems(),
     customTemplateRiskNoticeShown: false,
-    customTemplateItems: createDefaultInGameSendCustomTemplateItems()
+    customTemplateItems: createDefaultInGameSendCustomTemplateItems(),
+    quickChatShortcut: IN_GAME_SEND_QUICK_CHAT_DEFAULT_SHORTCUT,
+    quickChatTemplateId: 'normal',
+    quickChatTemplates: createDefaultInGameSendQuickChatTemplates()
   })
 
   /**
@@ -34,7 +38,9 @@ export const useInGameSendStore = defineStore('shard:in-game-send-renderer', () 
     ratingPuuids: [] as string[],
     junglePuuids: [] as string[],
     premadeIndices: [] as number[],
-    customTemplateLastErrors: {} as Record<string, InGameSendCustomTemplateLastError>
+    customTemplateLastErrors: {} as Record<string, InGameSendCustomTemplateLastError>,
+    quickChatPanel: null as InGameSendQuickChatPanel | null,
+    quickChatPendingSlots: [] as number[]
   })
 
   return {

@@ -149,6 +149,8 @@ describe.skipIf(process.platform !== 'win32')('Windows native addon integration'
 
       if (result.isElevated) {
         expect(result.inputInitializationError).toBeUndefined()
+        expect(result.keyGuardInitializationError).toBeUndefined()
+        expect(addons.keyGuard.isLoaded()).toBe(true)
         expect(addons.input.isLoaded()).toBe(true)
         expect(addons.input.instance.isInstalled).toBe(true)
         expect(addons.input.instance.getKeyStates()).toHaveLength(256)

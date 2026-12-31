@@ -17,6 +17,7 @@ export { magic } from './magic'
 export interface NativeRuntimeInitializationResult {
   isElevated: boolean
   inputInitializationError?: unknown
+  keyGuardInitializationError?: unknown
 }
 
 let win32Addons: Win32Addons | undefined
@@ -88,7 +89,8 @@ export function initializeNativeRuntime(): NativeRuntimeInitializationResult {
     isElevated = win32Initialization.isElevated
     initializationResult = {
       isElevated,
-      inputInitializationError: win32Initialization.inputInitializationError
+      inputInitializationError: win32Initialization.inputInitializationError,
+      keyGuardInitializationError: win32Initialization.keyGuardInitializationError
     }
   } else if (process.platform === 'darwin') {
     isElevated = getuid?.() === 0
@@ -99,6 +101,21 @@ export function initializeNativeRuntime(): NativeRuntimeInitializationResult {
 
   applyNativeSupport()
   return initializationResult
+}
+
+/**
+ * 设置不传递给其他程序的物理按键，传入空数组以解除。被拦截的按键仍会触发 `nativeInput` 事件
+ *
+ * @returns 是否支持拦截
+ * @platform win32
+ */
+export function setBlockedKeys(keyCodes: number[]) {
+  if (!win32Addons?.keyGuard.isLoaded()) {
+    return false
+  }
+
+  win32Addons.keyGuard.setBlockedKeys(keyCodes)
+  return true
 }
 
 /**

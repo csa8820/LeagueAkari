@@ -87,6 +87,7 @@ export default defineConfig({
         '@main-window': resolve('src/renderer/src-main-window'),
         '@secondary-window': resolve('src/renderer/src-secondary-window'),
         '@ongoing-game-window': resolve('src/renderer/src-ongoing-game-window'),
+        '@quick-chat-window': resolve('src/renderer/src-quick-chat-window'),
         '@cd-timer-window': resolve('src/renderer/src-cd-timer-window'),
         '@shared': resolve('src/shared'),
         '@renderer-shared': resolve('src/renderer-shared')
@@ -111,6 +112,7 @@ export default defineConfig({
           mainWindow: resolve(__dirname, 'src/renderer/main-window.html'),
           secondaryWindow: resolve(__dirname, 'src/renderer/secondary-window.html'),
           ongoingGameWindow: resolve(__dirname, 'src/renderer/ongoing-game-window.html'),
+          quickChatWindow: resolve(__dirname, 'src/renderer/quick-chat-window.html'),
           cdTimerWindow: resolve(__dirname, 'src/renderer/cd-timer-window.html')
         }
       }

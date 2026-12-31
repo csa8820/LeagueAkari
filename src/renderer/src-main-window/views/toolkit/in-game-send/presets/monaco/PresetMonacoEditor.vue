@@ -6,12 +6,7 @@
     <NAlert v-else-if="loadError" type="error" class="m-3">
       {{ formatLoadError(loadError) }}
     </NAlert>
-    <MonacoEditor
-      v-else-if="currentModel && !expanded"
-      :model="currentModel"
-      :theme="theme"
-      :variant="variant"
-    />
+    <MonacoEditor v-else-if="currentModel && !expanded" :model="currentModel" :theme="theme" />
 
     <NModal
       v-if="currentModel"
@@ -23,12 +18,7 @@
     >
       <div class="flex h-[calc(100vh-132px)] min-h-0 flex-col gap-3">
         <div class="border-la-line/10 min-h-0 flex-1 overflow-hidden rounded-[5px] border">
-          <MonacoEditor
-            :model="currentModel"
-            :theme="theme"
-            :variant="variant"
-            :use-shadow-dom="false"
-          />
+          <MonacoEditor :model="currentModel" :theme="theme" :use-shadow-dom="false" />
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
           <span class="text-la-fg/45 text-xs tabular-nums">
@@ -62,12 +52,11 @@ import { NAlert, NButton, NModal, NSpin } from 'naive-ui'
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 
 import MonacoEditor from './MonacoEditor.vue'
-import { loadJavaScriptMonaco, loadMonaco, type MonacoApi } from './load-monaco'
+import { loadJavaScriptMonaco, type MonacoApi } from './load-monaco'
 
 const props = defineProps<{
   modelKey: string
   initialValue: string
-  variant: 'javascript' | 'plain-text'
   maxLength: number
   expandedTitle: string
   dirty: boolean
@@ -113,21 +102,17 @@ watch(
     loadError.value = null
 
     try {
-      monacoApi ??=
-        props.variant === 'javascript' ? await loadJavaScriptMonaco() : await loadMonaco()
+      monacoApi ??= await loadJavaScriptMonaco()
 
       if (generation !== loadGeneration) {
         return
       }
 
-      const modelUri =
-        props.variant === 'javascript'
-          ? `inmemory://league-akari/in-game-send-template/${props.modelKey}.js`
-          : `inmemory://league-akari/in-game-send-fixed-text/${props.modelKey}.txt`
+      const modelUri = `inmemory://league-akari/in-game-send-template/${props.modelKey}.js`
 
       const model = monacoApi.editor.createModel(
         props.initialValue,
-        props.variant === 'javascript' ? 'javascript' : 'plaintext',
+        'javascript',
         monacoApi.Uri.parse(modelUri)
       )
 

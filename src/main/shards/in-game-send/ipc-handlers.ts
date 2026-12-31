@@ -1,6 +1,5 @@
 import type {
   InGameSendCustomTemplateItemPatch,
-  InGameSendFixedTextPresetItemPatch,
   InGameSendJunglePresetOptionPatch,
   InGameSendJunglePresetOptions,
   InGameSendPremadePresetOptionPatch,
@@ -14,6 +13,7 @@ import { IN_GAME_SEND_MAIN_NAMESPACE, type InGameSendMainContext } from './conte
 import type { InGameSendCustomTemplateController } from './custom-template-controller'
 import type { InGameSendPresetController } from './preset-controller'
 import type { InGameSendPresetSelectionController } from './preset-selection-controller'
+import type { InGameSendQuickChatController } from './quick-chat-controller'
 import type { InGameSendExecutor } from './send-executor'
 
 /**
@@ -28,11 +28,20 @@ export class InGameSendIpcHandlers {
     private readonly _sendExecutor: InGameSendExecutor,
     private readonly _customTemplateController: InGameSendCustomTemplateController,
     private readonly _presetController: InGameSendPresetController,
-    private readonly _presetSelectionController: InGameSendPresetSelectionController
+    private readonly _presetSelectionController: InGameSendPresetSelectionController,
+    private readonly _quickChatController: InGameSendQuickChatController
   ) {}
 
   register() {
     const { ipc } = this._context
+
+    ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'selectQuickChat', (_, slot: number) => {
+      return this._quickChatController.select(slot)
+    })
+
+    ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'closeQuickChat', () => {
+      this._quickChatController.close()
+    })
 
     ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'setRatingPuuids', (_, puuids: string[]) => {
       this._presetSelectionController.setRatingPuuids(puuids)
@@ -89,10 +98,6 @@ export class InGameSendIpcHandlers {
         return this._presetController.sendPremadePreset(target)
       }
     )
-
-    ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'sendFixedTextPreset', (_, id: string) => {
-      return this._presetController.sendFixedTextPreset(id)
-    })
 
     ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'markCustomTemplateRiskNoticeShown', () => {
       return this._customTemplateController.markRiskNoticeShown()
@@ -183,30 +188,6 @@ export class InGameSendIpcHandlers {
       'updatePremadePresetOptions',
       (_, options: InGameSendPremadePresetOptionPatch) => {
         return this._presetController.updatePremadePresetOptions(options)
-      }
-    )
-
-    ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'createFixedTextPresetItem', () => {
-      return this._presetController.createFixedTextPresetItem()
-    })
-
-    ipc.onCall(
-      IN_GAME_SEND_MAIN_NAMESPACE,
-      'updateFixedTextPresetItem',
-      (_, id: string, patch: InGameSendFixedTextPresetItemPatch) => {
-        return this._presetController.updateFixedTextPresetItem(id, patch)
-      }
-    )
-
-    ipc.onCall(IN_GAME_SEND_MAIN_NAMESPACE, 'deleteFixedTextPresetItem', (_, id: string) => {
-      return this._presetController.deleteFixedTextPresetItem(id)
-    })
-
-    ipc.onCall(
-      IN_GAME_SEND_MAIN_NAMESPACE,
-      'reorderFixedTextPresetItem',
-      (_, id: string, targetIndex: number) => {
-        return this._presetController.reorderFixedTextPresetItem(id, targetIndex)
       }
     )
 

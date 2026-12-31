@@ -12,7 +12,6 @@ const props = withDefaults(
   defineProps<{
     model: editor.ITextModel
     theme: 'vs' | 'vs-dark'
-    variant: 'javascript' | 'plain-text'
     useShadowDom?: boolean
   }>(),
   {
@@ -33,35 +32,6 @@ onMounted(async () => {
     return
   }
 
-  const plainTextOptions: editor.IStandaloneEditorConstructionOptions = {
-    wordWrap: 'on',
-    folding: false,
-    glyphMargin: false,
-    lineDecorationsWidth: 8,
-    lineNumbersMinChars: 3,
-    quickSuggestions: false,
-    suggestOnTriggerCharacters: false,
-    parameterHints: { enabled: false },
-    formatOnPaste: false,
-    formatOnType: false,
-    hover: { enabled: 'off' },
-    links: false,
-    codeLens: false,
-    matchBrackets: 'never',
-    occurrencesHighlight: 'off',
-    selectionHighlight: false
-  }
-
-  const javascriptOptions: editor.IStandaloneEditorConstructionOptions = {
-    wordWrap: 'off',
-    folding: false,
-    quickSuggestions: true,
-    suggestOnTriggerCharacters: true,
-    parameterHints: { enabled: true },
-    formatOnPaste: true,
-    formatOnType: true
-  }
-
   editorInstance = monaco.editor.create(containerRef.value, {
     model: props.model,
     theme: props.theme,
@@ -77,7 +47,13 @@ onMounted(async () => {
     renderWhitespace: 'selection',
     fixedOverflowWidgets: true,
     useShadowDOM: props.useShadowDom,
-    ...(props.variant === 'plain-text' ? plainTextOptions : javascriptOptions)
+    wordWrap: 'off',
+    folding: false,
+    quickSuggestions: true,
+    suggestOnTriggerCharacters: true,
+    parameterHints: { enabled: true },
+    formatOnPaste: true,
+    formatOnType: true
   })
   editorInstance.render(true)
   editorInstance.onDidBlurEditorWidget(() => emit('blur'))

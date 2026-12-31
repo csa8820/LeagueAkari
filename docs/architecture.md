@@ -22,6 +22,7 @@ in one window is unavailable in the others unless they also register it.
 | Main         | Player lookup, automation, toolkit, settings and Vue Router | [main.ts](../src/renderer/src-main-window/main.ts)         | [shards](../src/renderer/src-main-window/shards/index.ts)         |
 | Secondary    | Current activity, champion select and champion data         | [main.ts](../src/renderer/src-secondary-window/main.ts)    | [shards](../src/renderer/src-secondary-window/shards/index.ts)    |
 | Ongoing game | In-game player and match information                        | [main.ts](../src/renderer/src-ongoing-game-window/main.ts) | [shards](../src/renderer/src-ongoing-game-window/shards/index.ts) |
+| Quick chat   | In-game quick chat panel                                    | [main.ts](../src/renderer/src-quick-chat-window/main.ts)   | [shards](../src/renderer/src-quick-chat-window/shards/index.ts)   |
 | CD timer     | Floating cooldown tracker                                   | [main.ts](../src/renderer/src-cd-timer-window/main.ts)     | [shards](../src/renderer/src-cd-timer-window/shards/index.ts)     |
 
 A new window needs an HTML entry and app in [src/renderer](../src/renderer/), an input and aliases in

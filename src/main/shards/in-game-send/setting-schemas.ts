@@ -1,6 +1,5 @@
 import type {
   InGameSendCustomTemplateItem,
-  InGameSendFixedTextPresetItem,
   InGameSendJunglePresetOptions,
   InGameSendPremadePresetOptions,
   InGameSendRatingPresetOptions
@@ -56,16 +55,6 @@ export const inGameSendPremadePresetOptionsSchema: z.ZodType<InGameSendPremadePr
     targetShortcuts: presetTargetShortcutsSchema,
     nameDisplayStrategy: presetNameDisplayStrategySchema
   })
-
-export const inGameSendFixedTextPresetItemsSchema: z.ZodType<InGameSendFixedTextPresetItem[]> =
-  z.array(
-    z.object({
-      id: z.string(),
-      title: z.string(),
-      shortcut: z.string().nullable(),
-      content: z.string()
-    })
-  )
 
 export const inGameSendCustomTemplateItemsSchema: z.ZodType<InGameSendCustomTemplateItem[]> =
   z.array(

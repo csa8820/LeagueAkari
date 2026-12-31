@@ -1,4 +1,4 @@
-export type NativeAddonFeature = 'input' | 'tools'
+export type NativeAddonFeature = 'input' | 'key-guard' | 'tools'
 
 export class AddonLoadError extends Error {
   public readonly feature: NativeAddonFeature

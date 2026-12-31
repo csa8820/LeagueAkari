@@ -8,6 +8,7 @@ import type { AkariLogger } from '../logger-factory'
 import type { MobxUtilsMain } from '../mobx-utils'
 import type { OngoingGameMain } from '../ongoing-game'
 import type { SetterSettingService } from '../setting-factory/setter-setting-service'
+import type { WindowManagerMain } from '../window-manager'
 import type { InGameSendSettings, InGameSendState } from './state'
 
 export const IN_GAME_SEND_MAIN_NAMESPACE = 'in-game-send-main'
@@ -27,6 +28,7 @@ export interface InGameSendMainContext {
   leagueClient: LeagueClientMain
   shared: SharedGlobalShard
   appCommon: AppCommonMain
+  windowManager: WindowManagerMain
 
   isGameClientForeground(): Promise<boolean>
 }

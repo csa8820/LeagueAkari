@@ -4,6 +4,7 @@ export interface Win32AddonsInitializationResult {
   addons: Win32Addons
   isElevated: boolean
   inputInitializationError?: unknown
+  keyGuardInitializationError?: unknown
 }
 
 type RegisterExitListener = (listener: () => void) => void
@@ -36,9 +37,15 @@ export function initializeWin32Addons(
         addons.input.instance.uninstall()
       }
     })
-
-    return { addons, isElevated }
   } catch (inputInitializationError) {
     return { addons, isElevated, inputInitializationError }
+  }
+
+  // 仅用于拦截按键，加载失败不影响快捷键和发送
+  try {
+    addons.keyGuard.load()
+    return { addons, isElevated }
+  } catch (keyGuardInitializationError) {
+    return { addons, isElevated, keyGuardInitializationError }
   }
 }

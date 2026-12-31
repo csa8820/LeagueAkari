@@ -276,6 +276,13 @@ export function bootstrap() {
       })
     }
 
+    if (nativeRuntime.keyGuardInitializationError) {
+      logger.warn({
+        message: `Failed to initialize native key guard addon ${formatError(nativeRuntime.keyGuardInitializationError)}`,
+        namespace: 'native'
+      })
+    }
+
     // 启用所有 akari shard
     const manager = new AkariManager()
     manager.global.logger = logger

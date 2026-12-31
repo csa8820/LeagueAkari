@@ -34,6 +34,9 @@ describe('native workspace runtime contract', () => {
     })
     expect(fs.existsSync(path.resolve('native/win32-x64/dist/index.js'))).toBe(true)
     expect(fs.existsSync(path.resolve('native/win32-x64/addons/akari-input-win64.node'))).toBe(true)
+    expect(fs.existsSync(path.resolve('native/win32-x64/addons/akari-key-guard-win64.node'))).toBe(
+      true
+    )
     expect(fs.existsSync(path.resolve('native/win32-x64/addons/akari-tools-win64.node'))).toBe(true)
   })
 })

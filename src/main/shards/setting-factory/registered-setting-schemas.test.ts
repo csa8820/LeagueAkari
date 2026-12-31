@@ -1,7 +1,6 @@
 import { createDefaultAutoPositionPreferences } from '@shared/shards/auto-gameflow'
 import {
   createDefaultInGameSendCustomTemplateItems,
-  createDefaultInGameSendFixedTextPresetItems,
   createDefaultInGameSendJunglePresetOptions,
   createDefaultInGameSendPremadePresetOptions,
   createDefaultInGameSendRatingPresetOptions
@@ -20,7 +19,6 @@ import {
 } from '../auto-select/setting-schemas'
 import {
   inGameSendCustomTemplateItemsSchema,
-  inGameSendFixedTextPresetItemsSchema,
   inGameSendJunglePresetOptionsSchema,
   inGameSendPremadePresetOptionsSchema,
   inGameSendRatingPresetOptionsSchema
@@ -57,11 +55,6 @@ describe('registered complex setting schemas', () => {
       'in-game custom templates',
       inGameSendCustomTemplateItemsSchema,
       createDefaultInGameSendCustomTemplateItems()
-    ],
-    [
-      'in-game fixed text preset',
-      inGameSendFixedTextPresetItemsSchema,
-      createDefaultInGameSendFixedTextPresetItems()
     ],
     [
       'ongoing game player card tags',

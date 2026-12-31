@@ -8,6 +8,7 @@ tray:
     toggleSecondaryWindowDevtools: Toggle DevTools - Secondary Window
     toggleOngoingGameWindowDevtools: Toggle DevTools - Ongoing Game Window
     toggleCdTimerWindowDevtools: Toggle DevTools - Cooldown Timer Window
+    toggleQuickChatWindowDevtools: Toggle DevTools - Quick Chat Window
   adjustAllWindowPositions: Adjust All Window Positions
 
 windowOpenHandler:

@@ -2,17 +2,15 @@ import { Dep, IAkariShardInitDispose, Shard } from '@shared/akari-shard'
 import {
   type InGameSendCustomTemplateItem,
   type InGameSendCustomTemplateItemPatch,
-  type InGameSendFixedTextPresetItem,
-  type InGameSendFixedTextPresetItemPatch,
   type InGameSendJunglePresetOptionPatch,
   type InGameSendJunglePresetOptions,
   type InGameSendPremadePresetOptionPatch,
   type InGameSendPremadePresetOptions,
   type InGameSendPresetTarget,
+  type InGameSendQuickChatTemplate,
   type InGameSendRatingPresetOptionPatch,
   type InGameSendRatingPresetOptions,
   getInGameSendCustomTemplateShortcutTargetId,
-  getInGameSendFixedTextPresetShortcutTargetId,
   getInGameSendJunglePresetShortcutTargetId,
   getInGameSendPremadePresetShortcutTargetId,
   getInGameSendRatingPresetShortcutTargetId
@@ -46,10 +44,6 @@ export class InGameSendRenderer implements IAkariShardInitDispose {
     return getInGameSendPremadePresetShortcutTargetId(target)
   }
 
-  static getFixedTextPresetShortcutTargetId(id: string) {
-    return getInGameSendFixedTextPresetShortcutTargetId(id)
-  }
-
   static getCustomTemplateShortcutTargetId(id: string, target: InGameSendPresetTarget) {
     return getInGameSendCustomTemplateShortcutTargetId(id, target)
   }
@@ -79,6 +73,26 @@ export class InGameSendRenderer implements IAkariShardInitDispose {
 
   setSendInterval(interval: number) {
     return this._settingUtils.set(IN_GAME_SEND_MAIN_NAMESPACE, 'sendInterval', interval)
+  }
+
+  setQuickChatShortcut(shortcut: string | null) {
+    return this._settingUtils.set(IN_GAME_SEND_MAIN_NAMESPACE, 'quickChatShortcut', shortcut ?? '')
+  }
+
+  setQuickChatTemplateId(id: string) {
+    return this._settingUtils.set(IN_GAME_SEND_MAIN_NAMESPACE, 'quickChatTemplateId', id)
+  }
+
+  setQuickChatTemplates(templates: InGameSendQuickChatTemplate[]) {
+    return this._settingUtils.set(IN_GAME_SEND_MAIN_NAMESPACE, 'quickChatTemplates', templates)
+  }
+
+  selectQuickChat(slot: number) {
+    return this._ipc.call<boolean>(IN_GAME_SEND_MAIN_NAMESPACE, 'selectQuickChat', slot)
+  }
+
+  closeQuickChat() {
+    return this._ipc.call<void>(IN_GAME_SEND_MAIN_NAMESPACE, 'closeQuickChat')
   }
 
   sendLines(lines: string[]) {
@@ -119,10 +133,6 @@ export class InGameSendRenderer implements IAkariShardInitDispose {
 
   sendPremadePreset(target: InGameSendPresetTarget) {
     return this._ipc.call<boolean>(IN_GAME_SEND_MAIN_NAMESPACE, 'sendPremadePreset', target)
-  }
-
-  sendFixedTextPreset(id: string) {
-    return this._ipc.call<boolean>(IN_GAME_SEND_MAIN_NAMESPACE, 'sendFixedTextPreset', id)
   }
 
   markCustomTemplateRiskNoticeShown() {
@@ -193,35 +203,6 @@ export class InGameSendRenderer implements IAkariShardInitDispose {
 
   setPremadePresetOptions(options: InGameSendPremadePresetOptions) {
     return this._ipc.call(IN_GAME_SEND_MAIN_NAMESPACE, 'setPremadePresetOptions', options)
-  }
-
-  createFixedTextPresetItem() {
-    return this._ipc.call<InGameSendFixedTextPresetItem>(
-      IN_GAME_SEND_MAIN_NAMESPACE,
-      'createFixedTextPresetItem'
-    )
-  }
-
-  updateFixedTextPresetItem(id: string, patch: InGameSendFixedTextPresetItemPatch) {
-    return this._ipc.call<InGameSendFixedTextPresetItem>(
-      IN_GAME_SEND_MAIN_NAMESPACE,
-      'updateFixedTextPresetItem',
-      id,
-      patch
-    )
-  }
-
-  deleteFixedTextPresetItem(id: string) {
-    return this._ipc.call<boolean>(IN_GAME_SEND_MAIN_NAMESPACE, 'deleteFixedTextPresetItem', id)
-  }
-
-  reorderFixedTextPresetItem(id: string, targetIndex: number) {
-    return this._ipc.call<boolean>(
-      IN_GAME_SEND_MAIN_NAMESPACE,
-      'reorderFixedTextPresetItem',
-      id,
-      targetIndex
-    )
   }
 
   setRatingPuuids(puuids: string[]) {

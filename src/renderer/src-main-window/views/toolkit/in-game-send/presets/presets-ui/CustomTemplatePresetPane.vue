@@ -191,7 +191,6 @@
             class="min-h-0 flex-1"
             :model-key="selectedItem.id"
             :initial-value="selectedDraft.code"
-            variant="javascript"
             :max-length="codeMaxLength"
             :expanded-title="t('expandedTitle', { title: getDisplayTitle(selectedDraft.title) })"
             :dirty="isDirty"

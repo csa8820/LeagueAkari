@@ -1,7 +1,7 @@
 import { IAkariShardInitDispose, Shard, SharedGlobalShard } from '@shared/akari-shard'
 import {
   normalizeInGameSendCustomTemplateItems,
-  normalizeInGameSendFixedTextPresetItems
+  normalizeInGameSendQuickChatTemplates
 } from '@shared/shards/in-game-send'
 import { z } from 'zod'
 
@@ -15,6 +15,7 @@ import { MobxUtilsMain } from '../mobx-utils'
 import { OngoingGameMain } from '../ongoing-game'
 import { SettingFactoryMain } from '../setting-factory'
 import { SetterSettingService } from '../setting-factory/setter-setting-service'
+import { WindowManagerMain } from '../window-manager'
 import {
   IN_GAME_SEND_ENTER_KEY_CODE,
   IN_GAME_SEND_ENTER_KEY_INTERNAL_DELAY,
@@ -26,10 +27,10 @@ import { InGameSendCustomTemplateExecutor } from './custom-template-executor'
 import { InGameSendIpcHandlers } from './ipc-handlers'
 import { InGameSendPresetController } from './preset-controller'
 import { InGameSendPresetSelectionController } from './preset-selection-controller'
+import { InGameSendQuickChatController } from './quick-chat-controller'
 import { InGameSendExecutor } from './send-executor'
 import {
   inGameSendCustomTemplateItemsSchema,
-  inGameSendFixedTextPresetItemsSchema,
   inGameSendJunglePresetOptionsSchema,
   inGameSendPremadePresetOptionsSchema,
   inGameSendRatingPresetOptionsSchema
@@ -62,6 +63,7 @@ export class InGameSendMain implements IAkariShardInitDispose {
   private readonly _customTemplateController: InGameSendCustomTemplateController
   private readonly _presetController: InGameSendPresetController
   private readonly _presetSelectionController: InGameSendPresetSelectionController
+  private readonly _quickChatController: InGameSendQuickChatController
   private readonly _ipcHandlers: InGameSendIpcHandlers
 
   constructor(
@@ -73,7 +75,8 @@ export class InGameSendMain implements IAkariShardInitDispose {
     private readonly _ongoingGame: OngoingGameMain,
     private readonly _leagueClient: LeagueClientMain,
     private readonly _shared: SharedGlobalShard,
-    private readonly _appCommon: AppCommonMain
+    private readonly _appCommon: AppCommonMain,
+    private readonly _windowManager: WindowManagerMain
   ) {
     this._logger = loggerFactory.create(InGameSendMain.id)
     this._settingService = settingFactory.register(
@@ -100,11 +103,6 @@ export class InGameSendMain implements IAkariShardInitDispose {
           default: this.settings.premadePresetOptions,
           schema: inGameSendPremadePresetOptionsSchema
         },
-        fixedTextPresetItems: {
-          default: this.settings.fixedTextPresetItems,
-          schema: inGameSendFixedTextPresetItemsSchema,
-          transform: ({ value }) => normalizeInGameSendFixedTextPresetItems(value)
-        },
         customTemplateRiskNoticeShown: {
           default: this.settings.customTemplateRiskNoticeShown,
           schema: z.boolean()
@@ -113,6 +111,21 @@ export class InGameSendMain implements IAkariShardInitDispose {
           default: this.settings.customTemplateItems,
           schema: inGameSendCustomTemplateItemsSchema,
           transform: ({ value }) => normalizeInGameSendCustomTemplateItems(value)
+        },
+        quickChatShortcut: {
+          default: this.settings.quickChatShortcut,
+          schema: z.string()
+        },
+        quickChatTemplateId: {
+          default: this.settings.quickChatTemplateId,
+          schema: z.string()
+        },
+        quickChatTemplates: {
+          default: this.settings.quickChatTemplates,
+          schema: z.array(
+            z.object({ id: z.string(), name: z.string(), phrases: z.array(z.string()) })
+          ),
+          transform: ({ value }) => normalizeInGameSendQuickChatTemplates(value)
         }
       },
       this.settings
@@ -131,6 +144,7 @@ export class InGameSendMain implements IAkariShardInitDispose {
       leagueClient: this._leagueClient,
       shared: this._shared,
       appCommon: this._appCommon,
+      windowManager: this._windowManager,
 
       isGameClientForeground: () => {
         return GameClientMain.isGameClientForeground()
@@ -146,12 +160,14 @@ export class InGameSendMain implements IAkariShardInitDispose {
     )
     this._presetController = new InGameSendPresetController(this._context, this._sendExecutor)
     this._presetSelectionController = new InGameSendPresetSelectionController(this._context)
+    this._quickChatController = new InGameSendQuickChatController(this._context, this._sendExecutor)
     this._ipcHandlers = new InGameSendIpcHandlers(
       this._context,
       this._sendExecutor,
       this._customTemplateController,
       this._presetController,
-      this._presetSelectionController
+      this._presetSelectionController,
+      this._quickChatController
     )
   }
 
@@ -164,16 +180,20 @@ export class InGameSendMain implements IAkariShardInitDispose {
       'ratingPresetOptions',
       'junglePresetOptions',
       'premadePresetOptions',
-      'fixedTextPresetItems',
       'customTemplateRiskNoticeShown',
-      'customTemplateItems'
+      'customTemplateItems',
+      'quickChatShortcut',
+      'quickChatTemplateId',
+      'quickChatTemplates'
     ])
 
     this._mobxUtils.propSync(InGameSendMain.id, 'state', this.state, [
       'ratingPuuids',
       'junglePuuids',
       'premadeIndices',
-      'customTemplateLastErrors'
+      'customTemplateLastErrors',
+      'quickChatPanel',
+      'quickChatPendingSlots'
     ])
   }
 
@@ -184,8 +204,11 @@ export class InGameSendMain implements IAkariShardInitDispose {
     this._customTemplateController.start()
     this._presetController.start()
     this._presetSelectionController.start()
+    this._quickChatController.start()
     this._ipcHandlers.register()
   }
 
-  async onDispose() {}
+  async onDispose() {
+    this._quickChatController.dispose()
+  }
 }

@@ -17,6 +17,7 @@ import { WINDOW_MANAGER_MAIN_NAMESPACE, type WindowManagerMainContext } from './
 import { WindowManagerLifecycleController } from './lifecycle-controller'
 import { AkariMainWindow } from './main-window/window'
 import { AkariOngoingGameWindow } from './ongoing-game-window/window'
+import { AkariQuickChatWindow } from './quick-chat-window/window'
 import { AkariSecondaryWindow } from './secondary-window/window'
 import { WindowManagerSettings, WindowManagerState } from './state'
 
@@ -36,6 +37,7 @@ export class WindowManagerMain implements IAkariShardInitDispose {
   public readonly secondaryWindow: AkariSecondaryWindow
   public readonly ongoingGameWindow: AkariOngoingGameWindow
   public readonly cdTimerWindow: AkariCdTimerWindow
+  public readonly quickChatWindow: AkariQuickChatWindow
 
   constructor(
     private readonly _ipc: AkariIpcMain,
@@ -68,11 +70,13 @@ export class WindowManagerMain implements IAkariShardInitDispose {
     this.secondaryWindow = new AkariSecondaryWindow(this._context)
     this.ongoingGameWindow = new AkariOngoingGameWindow(this._context)
     this.cdTimerWindow = new AkariCdTimerWindow(this._context)
+    this.quickChatWindow = new AkariQuickChatWindow(this._context)
     this._lifecycleController = new WindowManagerLifecycleController(this._context, {
       mainWindow: this.mainWindow,
       secondaryWindow: this.secondaryWindow,
       ongoingGameWindow: this.ongoingGameWindow,
-      cdTimerWindow: this.cdTimerWindow
+      cdTimerWindow: this.cdTimerWindow,
+      quickChatWindow: this.quickChatWindow
     })
   }
 

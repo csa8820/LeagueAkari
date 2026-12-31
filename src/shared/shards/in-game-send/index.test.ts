@@ -4,16 +4,11 @@ import {
   IN_GAME_SEND_CUSTOM_TEMPLATE_CODE_MAX_LENGTH,
   IN_GAME_SEND_CUSTOM_TEMPLATE_MAX_ITEMS,
   IN_GAME_SEND_CUSTOM_TEMPLATE_TITLE_MAX_LENGTH,
-  IN_GAME_SEND_FIXED_TEXT_PRESET_CONTENT_MAX_LENGTH,
-  IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS,
-  IN_GAME_SEND_FIXED_TEXT_PRESET_TITLE_MAX_LENGTH,
   createDefaultInGameSendJunglePresetOptions,
   createDefaultInGameSendPresetTargetShortcuts,
   createDefaultInGameSendRatingPresetOptions,
   normalizeInGameSendCustomTemplateItem,
-  normalizeInGameSendCustomTemplateItems,
-  normalizeInGameSendFixedTextPresetItem,
-  normalizeInGameSendFixedTextPresetItems
+  normalizeInGameSendCustomTemplateItems
 } from '.'
 
 describe('in-game-send preset options', () => {
@@ -22,38 +17,6 @@ describe('in-game-send preset options', () => {
     const jungleDefaults = createDefaultInGameSendJunglePresetOptions()
 
     expect(ratingDefaults.targetShortcuts).not.toBe(jungleDefaults.targetShortcuts)
-  })
-
-  it('normalizes fixed text preset item title and content limits', () => {
-    const item = normalizeInGameSendFixedTextPresetItem({
-      id: 'plain-id',
-      title: 't'.repeat(IN_GAME_SEND_FIXED_TEXT_PRESET_TITLE_MAX_LENGTH + 1),
-      shortcut: '',
-      content: 'c'.repeat(IN_GAME_SEND_FIXED_TEXT_PRESET_CONTENT_MAX_LENGTH + 1)
-    })
-
-    expect(item).toEqual({
-      id: 'plain-id',
-      title: 't'.repeat(IN_GAME_SEND_FIXED_TEXT_PRESET_TITLE_MAX_LENGTH),
-      shortcut: null,
-      content: 'c'.repeat(IN_GAME_SEND_FIXED_TEXT_PRESET_CONTENT_MAX_LENGTH)
-    })
-  })
-
-  it('normalizes fixed text preset item count and filters invalid ids', () => {
-    const items = normalizeInGameSendFixedTextPresetItems([
-      { id: '', title: 'invalid', shortcut: null, content: '' },
-      ...Array.from({ length: IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS + 1 }, (_, index) => ({
-        id: `item-${index}`,
-        title: '',
-        shortcut: null,
-        content: ''
-      }))
-    ])
-
-    expect(items).toHaveLength(IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS)
-    expect(items[0]?.id).toBe('item-0')
-    expect(items.at(-1)?.id).toBe(`item-${IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS - 1}`)
   })
 
   it('normalizes custom template limits and target shortcuts', () => {

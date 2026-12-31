@@ -1,12 +1,10 @@
+export * from './quick-chat'
+
 export type InGameSendPresetTarget = 'friendly' | 'enemy' | 'all'
 
 export const IN_GAME_SEND_PRESET_TARGETS = ['friendly', 'enemy', 'all'] as const
 
 export const IN_GAME_SEND_PRESET_SHORTCUT_TARGET_ID_PREFIX = 'in-game-send-main/preset'
-
-export const IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS = 50
-export const IN_GAME_SEND_FIXED_TEXT_PRESET_TITLE_MAX_LENGTH = 64
-export const IN_GAME_SEND_FIXED_TEXT_PRESET_CONTENT_MAX_LENGTH = 262144
 
 export const IN_GAME_SEND_CUSTOM_TEMPLATE_MAX_ITEMS = 20
 export const IN_GAME_SEND_CUSTOM_TEMPLATE_TITLE_MAX_LENGTH = 64
@@ -63,19 +61,6 @@ export interface InGameSendJunglePresetOptions {
 export interface InGameSendPremadePresetOptions {
   targetShortcuts: InGameSendPresetTargetShortcuts
   nameDisplayStrategy: InGameSendPresetNameDisplayStrategy
-}
-
-export interface InGameSendFixedTextPresetItem {
-  id: string
-  title: string
-  shortcut: string | null
-  content: string
-}
-
-export interface InGameSendFixedTextPresetItemPatch {
-  title?: string
-  shortcut?: string | null
-  content?: string
 }
 
 export interface InGameSendCustomTemplateItem {
@@ -204,10 +189,6 @@ export function createDefaultInGameSendPremadePresetOptions(): InGameSendPremade
   }
 }
 
-export function createDefaultInGameSendFixedTextPresetItems(): InGameSendFixedTextPresetItem[] {
-  return []
-}
-
 export function createDefaultInGameSendCustomTemplateItems(): InGameSendCustomTemplateItem[] {
   return []
 }
@@ -232,54 +213,11 @@ export function getInGameSendPremadePresetShortcutTargetId(target: InGameSendPre
   return `${IN_GAME_SEND_PRESET_SHORTCUT_TARGET_ID_PREFIX}/premade/${target}`
 }
 
-export function getInGameSendFixedTextPresetShortcutTargetId(id: string) {
-  return `${IN_GAME_SEND_PRESET_SHORTCUT_TARGET_ID_PREFIX}/fixed-text/${id}`
-}
-
 export function getInGameSendCustomTemplateShortcutTargetId(
   id: string,
   target: InGameSendPresetTarget
 ) {
   return `${IN_GAME_SEND_PRESET_SHORTCUT_TARGET_ID_PREFIX}/custom-template/${id}/${target}`
-}
-
-export function normalizeInGameSendFixedTextPresetItem(
-  item: InGameSendFixedTextPresetItem
-): InGameSendFixedTextPresetItem {
-  return {
-    id: String(item.id ?? ''),
-    title: String(item.title ?? '').slice(0, IN_GAME_SEND_FIXED_TEXT_PRESET_TITLE_MAX_LENGTH),
-    shortcut: item.shortcut ? String(item.shortcut) : null,
-    content: String(item.content ?? '').slice(0, IN_GAME_SEND_FIXED_TEXT_PRESET_CONTENT_MAX_LENGTH)
-  }
-}
-
-export function normalizeInGameSendFixedTextPresetItems(
-  items: InGameSendFixedTextPresetItem[]
-): InGameSendFixedTextPresetItem[] {
-  if (!Array.isArray(items)) {
-    return []
-  }
-
-  const seenIds = new Set<string>()
-  const normalized: InGameSendFixedTextPresetItem[] = []
-
-  for (const item of items) {
-    const normalizedItem = normalizeInGameSendFixedTextPresetItem(item)
-
-    if (!normalizedItem.id || seenIds.has(normalizedItem.id)) {
-      continue
-    }
-
-    normalized.push(normalizedItem)
-    seenIds.add(normalizedItem.id)
-
-    if (normalized.length >= IN_GAME_SEND_FIXED_TEXT_PRESET_MAX_ITEMS) {
-      break
-    }
-  }
-
-  return normalized
 }
 
 export function normalizeInGameSendCustomTemplateItem(

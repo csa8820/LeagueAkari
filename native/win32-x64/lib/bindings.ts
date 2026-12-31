@@ -15,6 +15,10 @@ export interface AkariInputBinding {
   getKeyStates(): NativeKeyState[]
 }
 
+export interface AkariKeyGuardBinding {
+  setBlockedKeys(virtualKeyCodes: number[]): void
+}
+
 export interface FixLeagueClientWindowConfig {
   baseWidth?: number
   baseHeight?: number

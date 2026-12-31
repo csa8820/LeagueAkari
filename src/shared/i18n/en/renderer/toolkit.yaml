@@ -349,6 +349,31 @@ toolkit:
         description: 'Failed to start spectating: {{reason}}'
     failedToLoadFriends: Failed to load friends list
   inGameSend:
+    quickChat:
+      title: Quick Chat
+      shortcut:
+        label: Panel Shortcut
+        description: Hold in game to show the quick chat panel, release to close it
+      template:
+        label: Template
+        description: The in-game panel uses the messages of the selected template
+        create: New Template
+        delete: Delete Template
+        deleteConfirm: Delete the template "{{name}}"?
+        name: Template name
+        newName: Template {{index}}
+        unnamed: Unnamed
+      phrases:
+        label: Messages
+        description: Each number matches the 1-7 key in the panel. Empty messages are hidden. Messages go to your team by default, start one with "/all " (including the space) to send it to everyone
+        placeholder: Enter a message
+        inputLabel: Message {{slot}}
+        saveFailed: Failed to save
+      usage: Hold the shortcut to show the panel, then press 1-7 or click a message to send it. Press several numbers to send them in order. Release the shortcut to close the panel. Drag the title bar to move it while it is visible.
+      unavailable: Quick Chat is currently unavailable, {{reason}}.
+      panel:
+        close: Close
+        empty: No messages configured
     settings:
       title: Settings
       cancelShortcut:
@@ -497,41 +522,6 @@ toolkit:
       premade:
         label: Premade Status
         description: Identify premade groups in each team and show members by group.
-      fixedText:
-        label: Fixed Text
-        empty:
-          description: No fixed text yet. Add one, then set its title, shortcut, and multiline content.
-          action: Add Fixed Text
-        listTitle: Fixed Text
-        addLimitReached: Up to {{count}} fixed text items can be created.
-        unnamed: Untitled
-        unsaved: Unsaved changes
-        editTitle: Edit title
-        expand: Expand Editor
-        expandedTitle: 'Edit Fixed Text: {{title}}'
-        editorLoadFailed: 'Failed to load the Monaco editor: {{reason}}'
-        shortcutLabel: Shortcut
-        shortcutDescription: Sends this saved fixed text item.
-        save: Save
-        revert: Revert
-        saved: Saved
-        saveFailed: Failed to save
-        createFailed: Failed to create
-        delete: Delete
-        deleted: Deleted
-        deleteFailed: Failed to delete
-        deleteConfirm: Delete?
-        dragHandle: Drag “{{title}}” to reorder
-        sendToGame: Send to Game
-        sendToChat: Send to Chat
-        send: Send
-        sendSucceeded: Submitted send
-        sendSucceededWithTitle: 'Submitted send (Fixed Text: {{title}})'
-        disabled:
-          noSelection: Select a fixed text item
-          saveFirst: Save current edits first
-          draftOnly: Draft mode cannot send.
-          unavailable: Available only in champion select, lobby, or in-game.
       customTemplate:
         label: Custom Template
         risk:

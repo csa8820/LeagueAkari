@@ -7,7 +7,6 @@ import { computed, ref } from 'vue'
 
 import { useInGameSendTeams } from './composables/usePresetSelections'
 import { provideCustomTemplatePreset, useCustomTemplatePresetData } from './data/custom-template'
-import { provideFixedTextPreset, useFixedTextPresetData } from './data/fixed-text'
 import { provideJunglePreset, useJunglePresetData } from './data/jungle'
 import { providePremadePreset, usePremadePresetData } from './data/premade'
 import { provideRatingPreset, ratingPresetSlot, useRatingPresetData } from './data/rating'
@@ -54,7 +53,6 @@ export function useInGameSendPresetsPanel() {
   const ratingPresetOptions = computed(() => inGameSendStore.settings.ratingPresetOptions)
   const junglePresetOptions = computed(() => inGameSendStore.settings.junglePresetOptions)
   const premadePresetOptions = computed(() => inGameSendStore.settings.premadePresetOptions)
-  const fixedTextPresetItems = computed(() => inGameSendStore.settings.fixedTextPresetItems)
   const customTemplateRiskNoticeShown = computed(
     () => inGameSendStore.settings.customTemplateRiskNoticeShown
   )
@@ -93,14 +91,6 @@ export function useInGameSendPresetsPanel() {
     premadePresetOptions
   })
 
-  const fixedTextContext = useFixedTextPresetData({
-    inGameSend,
-    inGameSendStore,
-    gamePhase,
-    canSend,
-    fixedTextPresetItems
-  })
-
   const customTemplateContext = useCustomTemplatePresetData({
     inGameSend,
     gamePhase,
@@ -113,7 +103,6 @@ export function useInGameSendPresetsPanel() {
   provideRatingPreset(ratingContext)
   provideJunglePreset(jungleContext)
   providePremadePreset(premadeContext)
-  provideFixedTextPreset(fixedTextContext)
   provideCustomTemplatePreset(customTemplateContext)
 
   return {

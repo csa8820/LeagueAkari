@@ -8,6 +8,7 @@ tray:
     toggleSecondaryWindowDevtools: Toggle DevTools - 副窗口
     toggleOngoingGameWindowDevtools: Toggle DevTools - 对局窗口
     toggleCdTimerWindowDevtools: Toggle DevTools - 计时器窗口
+    toggleQuickChatWindowDevtools: Toggle DevTools - 喊话面板
   adjustAllWindowPositions: 调整所有窗口的位置
 
 windowOpenHandler:
