@@ -15,9 +15,9 @@ export class SelfUpdateSettings {
   autoCheckUpdates: boolean = true
 
   /**
-   * 是否自动下载更新
+   * 是否自动下载更新。更新来自上游官方版本，会覆盖本分支的功能，因此默认关闭
    */
-  autoDownloadUpdates: boolean = true
+  autoDownloadUpdates: boolean = false
 
   /**
    * 忽略的版本号
