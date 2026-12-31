@@ -120,6 +120,20 @@ export const PersonalChoices: Story = {
   }
 }
 
+export const WinRates: Story = {
+  name: '英雄胜率',
+  args: {
+    champions: overflowBench,
+    subset: personalChoices,
+    winRates: new Map(
+      [157, 22, 99, 81, 103, 54, 53, 202, 117, 161, 89, 267, 254, 64, 1].map((id, index) => [
+        id,
+        0.46 + ((index * 7) % 15) / 100
+      ])
+    )
+  }
+}
+
 export const Overflow: Story = {
   name: '超过十名英雄',
   args: { champions: overflowBench }

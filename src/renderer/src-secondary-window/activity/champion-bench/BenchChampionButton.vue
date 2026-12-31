@@ -37,16 +37,25 @@ import { NIcon } from 'naive-ui'
 import { computed } from 'vue'
 
 import BenchTooltip from './BenchTooltip.vue'
+import { formatWinRate } from './format'
 import type { BenchChampionOption } from './types'
 
-const { champion } = defineProps<{ champion: BenchChampionOption }>()
+const { champion, winRate } = defineProps<{ champion: BenchChampionOption; winRate?: number }>()
 const emit = defineEmits<{ choose: [complete: boolean] }>()
 
 const resources = useAkariResourceProvider()
 const { t } = useTranslation()
 
 const label = computed(() => {
-  const name = resources.champions.name(champion.championId)
+  const championName = resources.champions.name(champion.championId)
+  const name =
+    winRate === undefined
+      ? championName
+      : t('activity.championBench.winRate', {
+          name: championName,
+          winRate: formatWinRate(winRate)
+        })
+
   if (champion.availability === 'available') {
     return name
   }

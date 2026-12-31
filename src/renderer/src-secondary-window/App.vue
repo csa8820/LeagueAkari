@@ -21,11 +21,12 @@
 </template>
 
 <script setup lang="ts">
+import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { SetupInAppScope } from '@renderer-shared/shards/setup-in-app-scope/setup-in-app-scope-component'
 import type { ChampionDataSourceId } from '@shared/types/champion-data'
 import { useTitle } from '@vueuse/core'
 import { useTranslation } from 'i18next-vue'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 
 import SecondaryWindowTitlebar from './components/SecondaryWindowTitlebar.vue'
@@ -36,6 +37,7 @@ import { useChampionDataSources } from './sources/use-champion-data-sources'
 const router = useRouter()
 const route = useRoute()
 const { t } = useTranslation()
+const lcs = useLeagueClientStore()
 
 provideChampionData()
 useSecondarySettingsNavigation()
@@ -73,4 +75,14 @@ const selectTab = (tab: ChampionDataSourceId | 'activity') => {
   selectSource(tab)
   void router.push('/champion-data')
 }
+
+// 上一局可能停在其他页面，每次进入英雄选择时回到活动页，之后仍可自由切换。
+watch(
+  () => lcs.gameflow.phase,
+  (phase) => {
+    if (phase === 'ChampSelect') {
+      void router.push('/activity')
+    }
+  }
+)
 </script>

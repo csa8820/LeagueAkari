@@ -13,12 +13,18 @@
         </span>
       </BenchTooltip>
 
-      <BenchChampionButton
-        v-for="(champion, index) in champions"
-        :key="index"
-        :champion="champion"
-        @choose="emit('select', champion.championId, $event)"
-      />
+      <div v-for="(champion, index) in champions" :key="index" class="flex flex-col">
+        <BenchChampionButton
+          :champion="champion"
+          :win-rate="winRates?.get(champion.championId)"
+          @choose="emit('select', champion.championId, $event)"
+        />
+        <BenchWinRate
+          v-if="winRates"
+          :win-rate="winRates.get(champion.championId)"
+          :best="champion.championId === bestChampionId"
+        />
+      </div>
       <span
         v-for="slot in emptySlots"
         :key="`empty-${slot}`"
@@ -37,12 +43,15 @@ import { computed } from 'vue'
 
 import BenchChampionButton from './BenchChampionButton.vue'
 import BenchTooltip from './BenchTooltip.vue'
+import BenchWinRate from './BenchWinRate.vue'
 import type { BenchChampionOption } from './types'
 
 const { champions, personal, fillRow } = defineProps<{
   champions: readonly BenchChampionOption[]
   personal?: boolean
   fillRow?: boolean
+  winRates?: ReadonlyMap<number, number> | null
+  bestChampionId?: number | null
 }>()
 
 const emit = defineEmits<{ select: [championId: number, complete: boolean] }>()
@@ -60,13 +69,14 @@ const disableLeavingPool = (element: Element) => {
 <style scoped>
 .bench-slots {
   --gap: 0.25rem;
+  --row-height: calc(var(--bench-icon-size) + var(--bench-caption-height));
   position: relative;
   display: grid;
   align-content: start;
   grid-template-columns: repeat(var(--columns), var(--bench-icon-size));
-  grid-auto-rows: var(--bench-icon-size);
+  grid-auto-rows: var(--row-height);
   gap: var(--gap);
-  height: calc(var(--rows) * (var(--bench-icon-size) + var(--gap)) - var(--gap));
+  height: calc(var(--rows) * (var(--row-height) + var(--gap)) - var(--gap));
 }
 
 .bench-hand-mark {

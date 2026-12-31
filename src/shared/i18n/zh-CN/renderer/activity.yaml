@@ -50,6 +50,7 @@ activity:
     subset: 个人候选
     waiting: '{{name}} · 暂不可选'
     locked: '{{name}} · 本局不可用'
+    winRate: '{{name}} · 胜率 {{winRate}}'
   champSelect:
     actions:
       picked: 已选择

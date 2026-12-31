@@ -27,6 +27,8 @@
   依次探测最近三个版本的英雄榜，选择首个有数据的版本，均为空时使用最新版。
   上一版排名仅用于比较。拍档榜按筛选条件独立查询。
 
+活动页的备战席在海克斯大乱斗和极地大乱斗中标出 QQ101 英雄榜的[胜率](../src/renderer/src-secondary-window/activity/champion-bench/use-bench-win-rates.ts)。
+
 OP.GG 和 QQ101 的当前对局标签在选人时优先展示自己的 `championId`，没有正式英雄时跟随
 `championPickIntent`。切换英雄或分路时复用原标签，保留用户当前浏览的页面。
 亮出英雄只用于展示，自动符文等到英雄锁定或由系统分配后才应用。

@@ -50,6 +50,7 @@ activity:
     subset: Personal choices
     waiting: '{{name}} · Temporarily unavailable'
     locked: '{{name}} · Unavailable for this game'
+    winRate: '{{name}} · Win rate {{winRate}}'
   champSelect:
     actions:
       picked: Picked

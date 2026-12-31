@@ -5,6 +5,7 @@
     :champions="champions"
     :subset="personalChampions"
     :selecting="isSelecting"
+    :win-rates="winRates"
     @select="handleSelect"
   />
 </template>
@@ -21,6 +22,7 @@ import { computed, ref } from 'vue'
 
 import ChampionBench from './ChampionBench.vue'
 import type { BenchChampionOption } from './types'
+import { useBenchWinRates } from './use-bench-win-rates'
 
 const { t } = useTranslation()
 const message = useMessage()
@@ -31,6 +33,7 @@ const lc = useInstance(LeagueClientRenderer)
 const logger = useInstance(LoggerRenderer)
 
 const isSelecting = ref(false)
+const winRates = useBenchWinRates()
 
 const session = computed(() => lcs.champSelect.session)
 const phase = computed(() => session.value?.timer.phase)
